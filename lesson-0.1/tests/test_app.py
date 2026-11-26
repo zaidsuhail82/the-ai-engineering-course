@@ -1,0 +1,32 @@
+import json
+
+from triage.app import FALLBACK, run
+
+
+def model_that_says(text):
+    return lambda context: text
+
+
+def test_good_answer_goes_through(tmp_path):
+    log_file = tmp_path / "log.jsonl"
+    answer = run("I was charged twice", model_that_says("billing"), log_file)
+    assert answer == "billing"
+
+
+def test_messy_answer_is_cleaned(tmp_path):
+    log_file = tmp_path / "log.jsonl"
+    answer = run("I was charged twice", model_that_says("Billing."), log_file)
+    assert answer == "billing"
+
+
+def test_unknown_answer_goes_to_a_human(tmp_path):
+    log_file = tmp_path / "log.jsonl"
+    answer = run("Hello?", model_that_says("I'm not sure."), log_file)
+    assert answer == FALLBACK
+
+
+def test_every_request_is_logged(tmp_path):
+    log_file = tmp_path / "log.jsonl"
+    run("My app crashes", model_that_says("technical"), log_file)
+    record = json.loads(log_file.read_text())
+    assert record["answer"] == "technical"
