@@ -21,6 +21,10 @@ def call_model(model, context):
     return model(context)
 
 
+def clean(answer):
+    return answer.strip().strip(".").lower()
+
+
 def passes_checks(answer):
     return answer in CATEGORIES
 
@@ -40,7 +44,7 @@ def log(email, answer, seconds, log_file):
 def run(email, model, log_file=LOG_FILE):
     start = time.perf_counter()
     context = build_context(email)
-    answer = call_model(model, context)
+    answer = clean(call_model(model, context))
     if not passes_checks(answer):
         answer = FALLBACK
     log(email, answer, time.perf_counter() - start, log_file)

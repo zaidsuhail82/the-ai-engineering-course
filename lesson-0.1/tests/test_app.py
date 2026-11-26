@@ -1,10 +1,14 @@
 import json
 
-from triage.app import FALLBACK, run
+from triage.app import FALLBACK, clean, run
 
 
 def model_that_says(text):
     return lambda context: text
+
+
+def test_clean_removes_spaces_capitals_and_full_stops():
+    assert clean(" Billing.\n") == "billing"
 
 
 def test_good_answer_goes_through(tmp_path):
