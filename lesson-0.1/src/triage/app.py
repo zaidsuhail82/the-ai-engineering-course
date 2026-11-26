@@ -10,3 +10,7 @@ def build_context(email):
         f"Reply with one word: {', '.join(CATEGORIES)}.\n\n"
         f"Email:\n{email}"
     )
+
+
+def call_model(model, context):
+    return model(context)
