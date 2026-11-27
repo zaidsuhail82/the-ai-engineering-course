@@ -6,6 +6,13 @@ A small app that sorts a customer email into one category, built from the six pa
 input, context, model, check, action and measure. It uses a stand-in model, so it runs with no API key.
 In Lesson 0.3 the stand-in is swapped for a real model.
 
+## Get the code
+
+    git clone https://github.com/zaidsuhail82/the-ai-engineering-course
+    cd the-ai-engineering-course/lesson-0.1
+
+To follow along step by step, check out a step's tag, for example `git checkout 0.1-s04`. The steps are `0.1-s01` to `0.1-s08`.
+
 ## Set up (Python 3.10 or newer)
 
 macOS or Linux:
