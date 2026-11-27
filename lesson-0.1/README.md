@@ -11,7 +11,7 @@ In Lesson 0.3 the stand-in is swapped for a real model.
     git clone https://github.com/zaidsuhail82/the-ai-engineering-course
     cd the-ai-engineering-course/lesson-0.1
 
-To follow along step by step, check out a step's tag, for example `git checkout 0.1-s04`. The steps are `0.1-s01` to `0.1-s08`.
+To follow along step by step, check out a step's branch, for example `git checkout 0.1-s04`. The steps are `0.1-s01` to `0.1-s08`. `git checkout main` takes you back to the finished code.
 
 ## Set up (Python 3.10 or newer)
 

@@ -2,11 +2,13 @@
 
 Code for The AI Engineering Course on YouTube. Each lesson has its own folder. Inside each folder, the README says how to set it up and run it.
 
-Every step of a lesson is tagged, so you can jump to any point in the video. For Lesson 0.1 the steps are `0.1-s01` to `0.1-s08`:
+Every step of a lesson has its own branch, so you can jump to any point in the video. For Lesson 0.1 the steps are `0.1-s01` to `0.1-s08`:
 
 ```
 git checkout 0.1-s04
 ```
+
+`git checkout main` takes you back to the finished code.
 
 | Lesson | Folder | Video |
 |---|---|---|
