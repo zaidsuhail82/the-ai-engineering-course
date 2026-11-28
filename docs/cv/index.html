@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zaid Suhail | Applied AI Engineer</title>
+<meta name="description" content="Zaid Suhail, Applied AI Engineer in London. LLMs and agents, RAG, computer vision, forecasting and the systems that run them.">
+<meta property="og:title" content="Zaid Suhail | Applied AI Engineer">
+<meta property="og:description" content="Interactive CV with live demos of RAG, computer vision and forecasting work.">
+<link rel="icon" href="../assets/logo.png">
+<style>
+@font-face { font-family: "League Gothic"; src: url(../assets/fonts/league-gothic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(../assets/fonts/montserrat.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --night: #14272C; --wall: #1A3036; --teal: #24434A; --mist: #B9CCC6; --yel: #F1AB07; --grey: #494949; --ink: #0E0E0E; --white: #fff;
+  --bar: clamp(12px, 1.8vw, 24px); --display: "League Gothic", "Arial Narrow", sans-serif; --body: "Montserrat", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; color: var(--white); font-family: var(--body); font-size: 16px; line-height: 1.6; background-color: var(--wall);
+  background-image: repeating-linear-gradient(90deg, transparent 0 146px, rgba(10,26,30,.5) 146px 150px, rgba(77,124,126,.14) 150px 152px); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
+.wrap { width: min(1160px, 100% - 32px); margin: 0 auto; }
+b { font-weight: 700; color: var(--white); }
+
+/* top bar */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(10,20,23,.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.07); }
+.nav .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+.me { font-family: var(--display); font-size: 24px; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 2px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+.links a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--mist); padding: 8px 10px; white-space: nowrap; }
+.links a:hover { color: var(--white); box-shadow: inset 0 -3px 0 var(--yel); }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 22px; letter-spacing: .06em; line-height: 1; text-decoration: none;
+  padding: 13px 40px 11px 18px; background: var(--yel); color: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); white-space: nowrap; }
+.btn.ghost { background: #000; color: var(--white); padding-right: 18px; clip-path: none; }
+.btn:hover { filter: brightness(1.08); }
+.nav .btn { font-size: 19px; padding: 9px 32px 7px 14px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; padding: 56px 0 40px; }
+.tb { display: inline-flex; flex-direction: column; align-items: flex-start; padding-left: var(--bar); max-width: 100%; }
+.plate { font-family: var(--display); font-size: clamp(26px, 3.4vw, 42px); letter-spacing: .07em; line-height: 1; background: #000; padding: .26em .55em .2em; }
+.box { position: relative; background: var(--white); color: var(--ink); padding: .1em .38em .04em .3em; margin-bottom: var(--bar); }
+.box h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(50px, 7.4vw, 104px); line-height: .98; letter-spacing: .015em; text-transform: uppercase; }
+.box::before { content: ""; position: absolute; left: calc(-1 * var(--bar)); top: 0; width: var(--bar); height: calc(100% + var(--bar)); background: var(--yel);
+  clip-path: polygon(100% 0, 100% calc(100% - var(--bar)), 0 100%, 0 var(--bar)); }
+.box::after { content: ""; position: absolute; left: calc(-1 * var(--bar)); bottom: calc(-1 * var(--bar)); width: calc(100% + var(--bar)); height: var(--bar); background: var(--grey);
+  clip-path: polygon(var(--bar) 0, 100% 0, calc(100% - var(--bar)) 100%, 0 100%); }
+.tags { display: flex; flex-wrap: wrap; margin-left: calc(-1 * var(--bar)); font-family: var(--display); font-size: clamp(19px, 2.2vw, 28px); letter-spacing: .07em; line-height: 1; }
+.tags span { padding: .36em .6em .3em; background: #000; }
+.tags span.y { background: var(--yel); color: var(--ink); padding-right: 1.5em; clip-path: polygon(0 0, 100% 0, calc(100% - 1.12em) 100%, 0 100%); }
+.focus { font-weight: 700; margin: 22px 0 8px; font-size: 17px; }
+.intro { color: #DDE7E3; max-width: 60ch; margin: 0 0 22px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.screen { width: 100%; filter: drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
+.rtw { font-size: 14px; color: var(--mist); margin: 14px 0 0; }
+
+/* the one entrance: title block builds like the channel intro */
+@media (prefers-reduced-motion: no-preference) {
+  .plate { animation: slide .6s cubic-bezier(.2,.8,.2,1) both; }
+  .box { animation: rise .7s .15s cubic-bezier(.2,.8,.2,1) both; }
+  .box::before, .box::after { animation: face .5s .65s ease-out both; }
+  .tags span { animation: slide .55s cubic-bezier(.2,.8,.2,1) both; }
+  .tags span:nth-child(1) { animation-delay: .8s; } .tags span:nth-child(2) { animation-delay: .92s; }
+  .screen { animation: rise .8s .4s cubic-bezier(.2,.8,.2,1) both; }
+}
+@keyframes slide { from { transform: translateX(-28px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(26px); opacity: 0; } }
+@keyframes face { from { opacity: 0; } }
+
+/* numbers */
+.nums { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; background: var(--night); border-top: 4px solid var(--yel); margin-bottom: 64px; }
+.num { padding: 20px 18px 18px; border-right: 1px solid rgba(255,255,255,.07); }
+.num:last-child { border-right: 0; }
+.n { margin: 0; font-family: var(--display); font-size: clamp(40px, 4.4vw, 58px); line-height: 1; color: var(--yel); white-space: nowrap; }
+.n .pre { font-size: .5em; letter-spacing: .04em; }
+.l { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--mist); }
+
+/* section headings: small black tab with the yellow and grey faces */
+section { margin-bottom: 72px; }
+.h { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; padding-left: 12px; }
+.h::after { content: ""; flex: 1; height: 2px; background: rgba(255,255,255,.18); }
+.h span { position: relative; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3vw, 38px); letter-spacing: .07em; line-height: 1; text-transform: uppercase;
+  background: #000; padding: .22em .5em .14em; }
+.h span::before { content: ""; position: absolute; left: -12px; top: 0; width: 12px; height: calc(100% + 12px); background: var(--yel); clip-path: polygon(100% 0, 100% calc(100% - 12px), 0 100%, 0 12px); }
+.h span::after { content: ""; position: absolute; left: -12px; top: 100%; width: calc(100% + 12px); height: 12px; background: var(--grey); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+ul { margin: 0; padding-left: 20px; }
+li { margin: 6px 0; color: #DDE7E3; }
+li::marker { color: var(--yel); }
+
+/* experience timeline */
+.jobs { position: relative; }
+.jobs::before { content: ""; position: absolute; left: 150px; top: 8px; bottom: 8px; width: 3px; background: var(--teal); }
+.job { display: grid; grid-template-columns: 150px 1fr; gap: 34px; margin-bottom: 22px; position: relative; }
+.job::before { content: ""; position: absolute; left: 144px; top: 14px; width: 15px; height: 15px; background: var(--yel); transform: rotate(45deg); }
+.when span { display: inline-block; font-family: var(--display); font-size: 20px; letter-spacing: .05em; line-height: 1.15; color: var(--mist); padding-top: 6px; }
+.card { background: var(--night); padding: 20px 24px 18px; border-left: 4px solid var(--yel); }
+.card h3, .proj h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .03em; line-height: 1.05; text-transform: uppercase; }
+.org { margin: 4px 0 10px; color: var(--mist); font-weight: 600; font-size: 15px; }
+
+/* projects: cards with the 3D faces */
+.projs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 38px; padding-left: 16px; }
+.proj { position: relative; background: var(--night); padding: 22px 24px 20px; border-top: 6px solid var(--c); margin-bottom: 16px; }
+.proj::before { content: ""; position: absolute; left: -16px; top: -6px; width: 16px; height: calc(100% + 22px); background: var(--yel); clip-path: polygon(100% 0, 100% calc(100% - 16px), 0 100%, 0 16px); }
+.proj::after { content: ""; position: absolute; left: -16px; top: 100%; width: calc(100% + 16px); height: 16px; background: var(--grey); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+.kind { margin: 0 0 6px; display: inline-block; font-family: var(--display); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; background: #000; padding: 4px 10px 2px; }
+.proj ul { margin-top: 10px; }
+.tools { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--yel); letter-spacing: .02em; }
+.wide { margin-left: 16px; }
+.pubs { margin: 34px 0 0; padding-left: 22px; max-width: 90ch; }
+.pubs li { margin-bottom: 12px; }
+
+/* skills */
+.sks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; }
+.sk h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .06em; color: var(--yel); text-transform: uppercase; }
+.sk p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.sk span { background: var(--teal); padding: 6px 12px; font-size: 14px; font-weight: 600; }
+
+/* education + channel */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.edu { list-style: none; padding: 0; margin: 0; }
+.edu li { position: relative; background: var(--night); padding: 14px 110px 14px 18px; margin: 0 0 10px; border-left: 4px solid var(--yel); color: var(--mist); font-size: 15px; }
+.edu li b { display: inline; }
+.edu li span { position: absolute; right: 16px; top: 14px; font-family: var(--display); font-size: 20px; letter-spacing: .05em; color: var(--white); }
+.end { background: #000; padding: 40px 0; text-align: left; }
+.end p { margin: 0 0 18px; font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; }
+.small { font-size: 13px; color: var(--mist); margin-top: 18px; }
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; }
+  .nums { grid-template-columns: repeat(3, 1fr); }
+  .num:nth-child(3) { border-right: 0; }
+  .num:nth-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,.07); }
+}
+@media (max-width: 720px) {
+  .links { display: none; }
+  .nav .wrap { justify-content: space-between; }
+  .nums { grid-template-columns: repeat(2, 1fr); }
+  .num { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .jobs::before, .job::before { display: none; }
+  .job { grid-template-columns: 1fr; gap: 6px; }
+  .projs, .sks, .two { grid-template-columns: 1fr; }
+  .card h3, .proj h3 { font-size: 26px; }
+  .edu li { padding-right: 18px; }
+  .edu li span { position: static; display: block; margin-top: 4px; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="me" href="#top">ZAID SUHAIL</a>
+  <nav class="links" aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
+  <a class="btn" href="https://www.linkedin.com/in/zaidsuhail">MESSAGE ME</a>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="tb">
+        <div class="plate">M. ZAID SUHAIL</div>
+        <div class="box"><h1>Applied AI Engineer</h1></div>
+        <div class="tags"><span>LONDON</span><span class="y">FROM RESEARCH TO PRODUCTION</span></div>
+      </div>
+      <p class="focus">LLMs and agents, RAG, computer vision, forecasting, MLOps</p>
+      <p class="intro">Applied AI engineer with 7 years of experience taking machine learning from research to production, from factory floors to company boardrooms. At Polygon Technology in London I built the private RAG platform that <b>30+ executives</b> use every week, and I report directly to the CEO. I also research Latent Neural ODEs (first-author paper in preparation), hold the Google Cloud Professional Machine Learning Engineer certification, and explain AI to <b>55K</b> subscribers on YouTube. MSc Applied AI (<b>Distinction</b>), BSc Electrical Engineering (Lancaster).</p>
+      <div class="cta"><a class="btn" href="https://www.linkedin.com/in/zaidsuhail">MESSAGE ME ON LINKEDIN</a><a class="btn ghost" href="https://github.com/zaidsuhail82">GITHUB</a><a class="btn ghost" href="https://www.youtube.com/@scientificallyexplained">YOUTUBE</a></div>
+      <p class="rtw">Full right to work in the UK | Full time, no restrictions</p>
+    </div>
+    <img class="screen" src="display.svg" width="356" height="326" alt="A screen showing three demos of my work in a loop: a RAG answer with its source and a verified check, a brain MRI with the tumour found, and a glucose forecast that raises a low alert.">
+  </div>
+
+  <div class="nums" aria-label="Results"><div class="num"><p class="n"><span class="pre"></span><span class="count" data-to="30">30</span><span class="suf">+</span></p><p class="l">executives use the RAG platform I built at Polygon</p></div><div class="num"><p class="n"><span class="pre"></span><span class="count" data-to="92">92</span><span class="suf">%</span></p><p class="l">faithful answers, checked by an NLI model</p></div><div class="num"><p class="n"><span class="pre">under </span><span class="count" data-to="2">2</span><span class="suf"> s</span></p><p class="l">per answer at p95, from 4,600+ files</p></div><div class="num"><p class="n"><span class="pre"></span><span class="count" data-to="80">80</span><span class="suf">%</span></p><p class="l">of money laundering caught in the top 1% of alerts</p></div><div class="num"><p class="n"><span class="pre"></span><span class="count" data-to="98">98</span><span class="suf">%</span></p><p class="l">of glucose forecasts clinically acceptable, 30 min ahead</p></div><div class="num"><p class="n"><span class="pre"></span><span class="count" data-to="55">55</span><span class="suf">K</span></p><p class="l">YouTube subscribers learning AI and science from me</p></div></div>
+
+  <section id="experience"><h2 class="h"><span>Experience</span></h2><div class="jobs"><article class="job"><div class="when"><span>Jan 2026 – Present</span></div><div class="card"><h3>Applied AI Engineer, RAG Systems</h3><p class="org">Polygon Technology, London (Remote)</p><ul><li>Built an internal RAG platform over <b>4,600+</b> company files, using hybrid search (Qdrant and BM25) and Mistral 7B.</li><li>Kept the model offline for privacy and added a DeBERTa NLI check that blocks made-up answers.</li><li>Replaced slow, untrusted search with answers in <b>under 2 s</b> (p95) at <b>92%</b> faithfulness, for <b>30+ executives</b> asking around <b>200</b> questions a week.</li><li>Report directly to the CEO.</li></ul></div></article><article class="job"><div class="when"><span>Jul 2024 – Aug 2025</span></div><div class="card"><h3>Applied AI / ML Engineer</h3><p class="org">Anmol Technologies, Lahore, Pakistan</p><ul><li>Built real-time computer vision that grades milk quality from images and writes the batch reports automatically.</li><li>Agreed the acceptance criteria with factory quality control staff before building. Inspection time fell <b>70%</b> and batch throughput rose <b>25%</b>.</li></ul></div></article><article class="job"><div class="when"><span>Apr 2022 – May 2024</span></div><div class="card"><h3>AI Engineer and Data Scientist</h3><p class="org">CodeNinety, Islamabad, Pakistan</p><ul><li>Built and deployed ML models end to end in scikit-learn and TensorFlow, from data analysis to live use by product teams.</li><li>Covered both data science and engineering work, and was given the team's hardest ML problems.</li></ul></div></article><article class="job"><div class="when"><span>Feb 2019 – Jan 2024</span></div><div class="card"><h3>Embedded and ML Engineer</h3><p class="org">BitsGroove Pvt Ltd, Gujranwala, Pakistan</p><ul><li>Built solar inverter monitoring end to end: C and Python firmware, fault prediction and LSTM forecasting.</li><li>Detected faults with <b>85%</b> accuracy across <b>120+</b> installations, cutting downtime by <b>30%</b> for the engineers who maintain them.</li></ul></div></article></div></section>
+  <section id="projects"><h2 class="h"><span>Projects</span></h2><div class="projs"><article class="proj" style="--c:#1F6D6D"><p class="kind">Personal project, Nov 2026</p><h3>Money Mule and Fraud Detection for UK Banks</h3><ul><li>Built a graph neural network that finds money mule rings in <b>5M</b> synthetic transactions (IBM AMLworld), with account features built in SQL.</li><li>Set the alert threshold by cost in pounds, not accuracy, and gave investigators a ranked queue with the top reasons for each alert.</li><li>Catches <b>80%</b> of laundering in the top <b>1%</b> of alerts, with F1 <b>0.66</b> against IBM's published 0.63. Missed mules cost UK banks half of each APP scam refund.</li></ul><p class="tools">PyTorch Geometric, SQL</p></article><article class="proj" style="--c:#F1AB07"><p class="kind">Creator and teacher, 2026 – Present</p><h3>The AI Engineering Course</h3><ul><li>A free YouTube course of <b>33</b> lessons in which learners build <b>five</b> AI apps, test them and put each one online. <a href="https://zaidsuhail82.github.io/the-ai-engineering-course/">Course website</a></li><li>Every lesson's code is open source on GitHub, with tests and a branch for each step of the video.</li></ul><p class="tools">Python, pytest, RAG, agents, Docker</p></article><article class="proj" style="--c:#2D4876"><p class="kind">Personal project</p><h3>AI Research Platform (Multi-Agent RAG)</h3><ul><li>Built multi-agent RAG that turns research keywords into a referenced literature review, exported to LaTeX, across <b>2.4M</b> arXiv papers.</li><li>Search runs in <b>45 ms</b> (p95) at <b>92%</b> Recall@10.</li></ul><p class="tools">Python, FastAPI, FAISS</p></article><article class="proj" style="--c:#923A3E"><p class="kind">Personal project</p><h3>NeuroScan AI: Brain MRI Classification</h3><ul><li>Built a computer vision model that sorts brain MRI scans into <b>4</b> classes inside the browser, so no scan ever leaves the device.</li></ul><p class="tools">TensorFlow.js, JavaScript</p></article></div></section>
+  <section id="research"><h2 class="h"><span>Research and publications</span></h2><article class="proj wide" style="--c:#3E6C46"><p class="kind">MSc dissertation, LSBU</p><h3>Low Blood Sugar Prediction with Latent Neural ODEs</h3><ul><li>Built a personalised Latent ODE that forecasts glucose <b>30 minutes</b> ahead from real-world sensor data: <b>98%</b> clinically acceptable, AUROC <b>0.839</b>, beats PhyNet.</li><li>Split body dynamics from meals, so insulin never raised predicted glucose (<b>0 of 1,203</b> tests).</li><li>Tested on <b>25</b> people with type 1 diabetes, then <b>1,725</b> people across <b>14</b> cohorts for a first-author paper.</li></ul><p class="tools">PyTorch, torchdiffeq</p></article><ol class="pubs"><li><b>Suhail, M. Z.</b>, and Grisan, E. (2026). Conditioned Latent Neural ODEs for Glucose Forecasting: Physiology by Construction and Parameter-Efficient Personalisation. <i>In preparation for IEEE Transactions on Biomedical Engineering.</i></li><li>Asim, M. F., Khan, I., Tariq, L., <b>Suhail, M. Z.</b>, Smerat, A., Khalid, S. M. M., and Iqbal, R. (2026). Integrated Vision Transformer-Based Malaria Parasite Detection with Probabilistic Life Cycle Modeling for Accurate Treatment Outcome Prediction. <i>International Journal of Drug Delivery Technology</i>, 16(66s). <a href="https://impactfactor.org/PDF/IJDDT/16/IJDDT,Vol16,Issue66s,Article174.pdf">Read the paper</a></li></ol></section>
+  <section id="skills"><h2 class="h"><span>Skills</span></h2><div class="sks"><div class="sk"><h3>LLMs and agents</h3><p><span>RAG</span><span>hybrid search (Qdrant, BM25)</span><span>FAISS</span><span>multi-agent pipelines</span><span>Hugging Face Transformers</span><span>Mistral 7B</span><span>NLI answer checking</span><span>LLM evaluation</span></p></div><div class="sk"><h3>Machine learning</h3><p><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>PyTorch Geometric (GNNs)</span><span>computer vision</span><span>time-series forecasting</span><span>LSTMs</span><span>Latent Neural ODEs</span></p></div><div class="sk"><h3>Engineering and MLOps</h3><p><span>Python</span><span>SQL</span><span>pandas</span><span>FastAPI</span><span>Docker</span><span>Git</span><span>pytest</span><span>Google Cloud (certified)</span><span>AWS</span><span>C</span></p></div><div class="sk"><h3>Communication</h3><p><span>Stakeholder management</span><span>explaining AI to executives</span><span>teaching AI to 55K YouTube subscribers</span></p></div></div></section>
+  <div class="two">
+    <section id="education"><h2 class="h"><span>Education</span></h2><ul class="edu"><li><b>MSc Applied Artificial Intelligence, Distinction</b><br>London South Bank University, London<span>2025 – 2026</span></li><li><b>MSc Electrical Engineering</b><br>NUST, Islamabad, Pakistan<span>2020 – 2024</span></li><li><b>BSc (Hons) Electrical (Electronics) Engineering</b><br>Lancaster University, UK<span>2014 – 2019</span></li><li><b>Google Cloud Certified: Professional Machine Learning Engineer</b><span>2026</span></li></ul></section>
+    <section><h2 class="h"><span>Science communication</span></h2>
+      <article class="proj" style="--c:#E1251B"><p class="kind">YouTube science channel, 2016 – Present</p><h3>Scientifically Explained</h3><ul><li>Write, narrate and animate explainers on AI, physics and maths for <b>55K</b> subscribers. The "0/0 = 2" video has about <b>4 million</b> views.</li><li>Made a video with Physics Girl (Dianna Cowern).</li></ul><p class="tools"><a href="https://www.youtube.com/@scientificallyexplained">Watch the channel</a></p></article>
+      <p class="small">Painting and sketching, with wins in painting and logo design competitions. Turning hard science into animated stories for my channel.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="end"><div class="wrap">
+  <p>Hiring for applied AI? Let's talk.</p>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/in/zaidsuhail">MESSAGE ME ON LINKEDIN</a><a class="btn ghost" href="../">THE AI ENGINEERING COURSE</a></div>
+</div></footer>
+
+<script>
+// count the numbers up once, when they come into view
+(() => {
+  const els = document.querySelectorAll('.count');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
+  els.forEach(el => el.textContent = '0');
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = 1100;
+    const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
