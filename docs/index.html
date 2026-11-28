@@ -197,6 +197,11 @@ section { padding: clamp(56px, 8vw, 100px) 0; }
 .unit[open] .chev { transform: rotate(-135deg); margin-top: 6px; }
 .unit-body { padding: 4px 20px 20px 122px; }
 .unit-body .empty { font-size: 15px; color: var(--mist); margin: 0; }
+.u-live { display: block; margin-top: 8px; font-family: var(--display); font-size: 17px; letter-spacing: .06em; color: var(--yel); }
+.u-live::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #7CE39A; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(124,227,154,.2); }
+.kind { display: inline-block; margin-left: 10px; font-family: var(--display); font-size: 15px; letter-spacing: .06em; padding: 3px 7px 1px; vertical-align: 2px; }
+.kind.yours { background: var(--sage); color: var(--ink); }
+.kind.ship { background: var(--yel); color: var(--ink); }
 .unit[open] { box-shadow: inset 5px 0 0 var(--uc); }
 
 /* every lesson, in five steps */
@@ -399,7 +404,7 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
         <div class="tb-box"><h1>The AI Engineering<br>Course</h1></div>
         <div class="tb-tags"><span>BUILD 5 REAL AI APPS</span><span class="y">+ BUILD YOUR CV</span></div>
       </div>
-      <p class="lead">Learn to build AI apps the way engineers do at work. You'll build <strong>five real apps</strong>, test them and keep them running. Then you'll build <strong>your own AI product</strong>. Every lesson ends with one line to add to your CV.</p>
+      <p class="lead">Learn to build AI apps the way engineers do at work. You'll build <strong>five real apps</strong>, test them and put each one online. Then you'll build <strong>your own AI product</strong>. Every lesson ends with one line to add to your CV.</p>
       <p class="facts">7 units and 33 lessons, about 25 minutes each, with a new lesson every week. Free on YouTube, with all the code on GitHub.</p>
       <div class="btns">
         <a class="btn y" data-link="start" href="#start"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>Watch Start Here</a>
@@ -504,7 +509,7 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
   <div class="wrap">
     <div class="sec-head">
       <div class="tb"><div class="tb-box"><h2>All lessons, unit by unit</h2></div></div>
-      <p>Seven units. Unit 0 gets you ready. Units 1 to 5 are five real apps, each the kind of thing companies pay AI engineers to build. In Unit 6 you build your own AI product. Open a unit to see its lessons. New lessons appear here as they come out, one a week.</p>
+      <p>33 lessons in seven units. Unit 0 gets you ready. Units 1 to 5 are five real apps, each the kind of thing companies pay AI engineers to build, and in Unit 5 they join into one product. Every app ends with two lessons: <strong>Make it yours</strong>, where you use your own data and get your own score, and <strong>Ship it</strong>, where your app goes live. In Unit 6 you build your own AI product. Open a unit to see its lessons. One new lesson comes out every week.</p>
     </div>
     <div class="otools">
       <div class="prog" aria-live="polite">
@@ -641,7 +646,7 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
       <li><div class="tag"><b>4</b><span>BREAK AND FIX</span></div><p>We break it on purpose, find the bug and fix it, because fixing things is most of the real job.</p></li>
       <li><div class="tag"><b>5</b><span>HOMEWORK</span></div><p>One small change you make on your own. The answer comes at the start of the next lesson.</p></li>
     </ol>
-    <p class="after-steps">Every lesson ends with <strong>one line for your CV</strong> and the name of the next lesson. All the code is on GitHub, with a one-page cheat sheet for every lesson.</p>
+    <p class="after-steps">Every lesson ends with <strong>one line for your CV</strong> and the name of the next lesson. Every app ends with <strong>Make it yours</strong> and <strong>Ship it</strong>, so your version is different from everyone else's and has a live link. All the code is on GitHub, with a one-page cheat sheet for every lesson.</p>
   </div>
 </section>
 
@@ -661,7 +666,7 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
     <div class="cvside">
       <div class="sec-head"><div class="tb"><div class="tb-box"><h2>Your CV grows with every lesson</h2></div></div></div>
       <p>At the end of every lesson you get one line to add to your CV. Add it only when you've done the work yourself, so you can talk about it in an interview.</p>
-      <p>By the end of the course, your Projects section holds six real apps, each with tests and a number that says how well it works.</p>
+      <p>By the end of the course, your Projects section holds six real apps, each with tests, a live link and a number that says how well it works.</p>
     </div>
   </div>
 </section>
@@ -743,6 +748,8 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
       <details><summary>Who is this course for?</summary><p>People who want to build before they graduate, and working engineers who want to move into AI. It's an intense course, but every step is shown.</p></details>
       <details><summary>What do I need to know first?</summary><p>Basic Python: variables, if and lists. Lesson 0.1 still explains every line it uses. You need Python 3.10 or newer on your computer.</p></details>
       <details><summary>Do I need an API key?</summary><p>Not for Lesson 0.1. It uses a stand-in model, so everything runs on your own computer. In Lesson 0.3 we swap it for a real model.</p></details>
+      <details><summary>Will everyone build the same apps?</summary><p>Everyone learns on the same code, but no two finished apps are the same. In every Make it yours lesson you use your own data from your own field, and you measure your own score. Unit 6 is your own idea from start to finish.</p></details>
+      <details><summary>Will I learn to deploy?</summary><p>Yes. Every app ends with a Ship it lesson and a live link: Hugging Face Spaces, Docker and Google Cloud Run, an API with FastAPI, your own model in the cloud, and one product on Vercel. Unit 5 covers what keeps it running: sign-in, limits, logs, alerts, security and rollbacks.</p></details>
       <details><summary>Is it free?</summary><p>Yes. All 33 lessons are free on YouTube, and all the code is free on GitHub.</p></details>
       <details><summary>How often do new lessons come out?</summary><p>One a week. Each lesson is about 25 minutes long.</p></details>
       <details><summary>Where is the code for each lesson?</summary><p>Each lesson has its own folder in the GitHub repo, like <code>lesson-0.1</code>. Every step of a lesson has its own branch, so you can jump to any point in the video.</p></details>
@@ -835,19 +842,67 @@ const REPO = LINKS.repo;
 // To add a lesson: put it under its unit. status: 'out', 'next' or 'soon'. Add its YouTube link to `video` when it's up.
 const COURSE = [
   { n: 0, name: 'Before We Build', c: 'var(--u0)', kick: 'Getting ready',
-    text: 'What AI engineers actually do, how an AI model works, and your first call to a real model.',
+    text: 'What AI engineers actually do, how an AI model works, your first call to a real model, and the tools every lesson uses.',
     lessons: [
       { id: '0.1', t: 'What AI Engineers Actually Do', s: 'The six parts of every AI app, and an email sorter with tests', status: 'out', video: 'https://youtu.be/cFhFnZ9oc0o', date: '2026-12-06',
         code: REPO + '/tree/main/lesson-0.1', cheat: REPO + '/blob/main/lesson-0.1/CHEATSHEET.md', page: '#lesson-0-1' },
-      { id: '0.2', t: 'How an AI Model Works, Without the Math', s: 'Tokens, next-word prediction, why models make things up, and why answers vary', status: 'next' },
-      { id: '0.3', t: 'Your First Call to an AI Model', s: 'Swap the stand-in model for a real one, and keep every test passing', status: 'soon' },
+      { id: '0.2', t: 'How an AI Model Works, Without the Math', s: 'Tokens, next-word prediction, and why models make things up', status: 'next' },
+      { id: '0.3', t: 'Your First Call to an AI Model', s: 'Swap the stand-in for a real model, and keep every test passing', status: 'soon' },
+      { id: '0.4', t: 'Git, GitHub and Tests on Every Push', s: 'Your repo, with GitHub Actions running your tests on every change', status: 'soon' },
     ] },
-  { n: 1, name: 'The Extractor', c: 'var(--u1)', kick: 'App 1 of 5', text: 'An app that reads messy emails and invoices, and pulls out clean data.', lessons: [] },
-  { n: 2, name: 'Ask the Documents', c: 'var(--u2)', kick: 'App 2 of 5', text: 'A chat app that answers questions from your own PDFs, and shows you the page where it found each answer.', lessons: [] },
-  { n: 3, name: 'The Agent', c: 'var(--u3)', kick: 'App 3 of 5', text: 'An assistant that uses tools, like web search and files, to finish a task step by step.', lessons: [] },
-  { n: 4, name: 'Small Model, Big Saving', c: 'var(--u4)', kick: 'App 4 of 5', text: 'Swap a big, expensive model for a small one that does the same job for much less money.', lessons: [] },
-  { n: 5, name: 'Ready for Real Users', c: 'var(--u5)', kick: 'App 5 of 5', text: 'Get your app ready for real users: fast, safe, and easy to fix when something breaks.', lessons: [] },
-  { n: 6, name: 'Your Own Product', c: 'var(--u6)', kick: 'Your own app', text: 'Build your own AI product, from the idea to the launch.', lessons: [] },
+  { n: 1, name: 'The Extractor', c: 'var(--u1)', kick: 'App 1 of 5', live: 'Live on Hugging Face Spaces',
+    text: 'An app that reads messy emails, invoices and scans, and pulls out clean data you can trust.',
+    lessons: [
+      { id: '1.1', t: 'Messy Text to Clean Data', s: 'Get structured JSON out of a model', status: 'soon' },
+      { id: '1.2', t: 'Schemas That Catch Bad Answers', s: 'Validation, retries and fallbacks', status: 'soon' },
+      { id: '1.3', t: 'Reading PDFs and Scans', s: 'Text and images in, clean fields out', status: 'soon' },
+      { id: '1.4', t: 'Make It Yours: Your Documents, Your Score', s: 'Your own documents, a 50-document test set, and your accuracy score', status: 'soon', kind: 'yours' },
+      { id: '1.5', t: 'Ship It: A Live Demo Anyone Can Try', s: 'Put the extractor online on Hugging Face Spaces', status: 'soon', kind: 'ship' },
+    ] },
+  { n: 2, name: 'Ask the Documents', c: 'var(--u2)', kick: 'App 2 of 5', live: 'Live on Google Cloud Run',
+    text: 'A chat app that answers questions from your own PDFs, and shows you the page where it found each answer.',
+    lessons: [
+      { id: '2.1', t: 'Embeddings: Meaning as Numbers', s: 'How a computer can tell that two sentences mean the same thing', status: 'soon' },
+      { id: '2.2', t: 'Chunks and a Vector Database', s: 'Split your documents and store them for fast search', status: 'soon' },
+      { id: '2.3', t: 'Finding the Right Page, and Citing It', s: 'Hybrid search, reranking, page citations, and saying "I don\'t know"', status: 'soon' },
+      { id: '2.4', t: 'Make It Yours: Test It for Truth', s: 'Your own documents, and a score for how often the answers stick to them', status: 'soon', kind: 'yours' },
+      { id: '2.5', t: 'Ship It: Docker and the Cloud', s: 'Package it with Docker and run it on Google Cloud Run', status: 'soon', kind: 'ship' },
+    ] },
+  { n: 3, name: 'The Agent', c: 'var(--u3)', kick: 'App 3 of 5', live: 'Live as an API',
+    text: 'An assistant that uses tools, like web search and files, to finish a task step by step.',
+    lessons: [
+      { id: '3.1', t: 'Tools: Letting a Model Use Your Code', s: 'The model asks, your code does the work', status: 'soon' },
+      { id: '3.2', t: 'The Agent Loop: Plan, Act, Check', s: 'Keep going until the task is done, and know when to stop', status: 'soon' },
+      { id: '3.3', t: 'Connecting Tools With MCP', s: 'One standard way to plug in files, search and apps', status: 'soon' },
+      { id: '3.4', t: 'Make It Yours: A Safe Agent for Your Task', s: 'Your own task, a success rate, human approval and safety limits', status: 'soon', kind: 'yours' },
+      { id: '3.5', t: 'Ship It: An Agent API', s: 'FastAPI, API keys and limits, online', status: 'soon', kind: 'ship' },
+    ] },
+  { n: 4, name: 'Small Model, Big Saving', c: 'var(--u4)', kick: 'App 4 of 5', live: 'Your own model, online',
+    text: 'Swap a big, expensive model for a small one that does the same job for much less money, and prove it.',
+    lessons: [
+      { id: '4.1', t: 'What Every Request Costs', s: 'Tokens, speed and money, tracked for every request', status: 'soon' },
+      { id: '4.2', t: 'Running an Open Model Yourself', s: 'A small model on your own computer', status: 'soon' },
+      { id: '4.3', t: 'Fine-Tuning a Small Model', s: 'Teach it your extractor\'s job with LoRA', status: 'soon' },
+      { id: '4.4', t: 'Make It Yours: Same Quality, Less Money', s: 'Prove it on your test set, and send easy jobs to the small model first', status: 'soon', kind: 'yours' },
+      { id: '4.5', t: 'Ship It: Serving Your Own Model', s: 'Your fine-tuned model, running in the cloud', status: 'soon', kind: 'ship' },
+    ] },
+  { n: 5, name: 'Ready for Real Users', c: 'var(--u5)', kick: 'App 5 of 5', live: 'One product on Vercel',
+    text: 'Join your four apps into one product, then make it fast, safe, and easy to fix when something breaks.',
+    lessons: [
+      { id: '5.1', t: 'One Product: Your Apps Behind One Website', s: 'A website on Vercel that uses all four apps', status: 'soon', kind: 'ship' },
+      { id: '5.2', t: 'Users, Keys and Limits', s: 'Sign-in, API keys, rate limits and caching', status: 'soon' },
+      { id: '5.3', t: 'Logs, Traces and Alerts', s: 'See every request, and get told when something breaks', status: 'soon' },
+      { id: '5.4', t: 'Attack Your Own App', s: 'Prompt injection, data leaks and secrets', status: 'soon' },
+      { id: '5.5', t: 'When It Breaks', s: 'Load tests, rolling back a bad release, and fixing it live', status: 'soon' },
+    ] },
+  { n: 6, name: 'Your Own Product', c: 'var(--u6)', kick: 'Your own app', live: 'Launched, with real users',
+    text: 'Build your own AI product, from the idea to the launch. It starts with the problem from your Start Here homework.',
+    lessons: [
+      { id: '6.1', t: 'From Problem to Plan', s: 'Your problem, the scope, and the number that proves it works', status: 'soon', kind: 'yours' },
+      { id: '6.2', t: 'Build the First Version', s: 'Everything from Units 1 to 5, on your own idea', status: 'soon', kind: 'yours' },
+      { id: '6.3', t: 'Test It With Real Users', s: 'Watch real people use it, measure, and fix', status: 'soon', kind: 'yours' },
+      { id: '6.4', t: 'Launch It and Tell the Story', s: 'Demo video, README, CV, LinkedIn post and your interview answer', status: 'soon', kind: 'ship' },
+    ] },
 ];
 const TOTAL = 34; // Start Here plus 33 lessons
 const STEPS = ['Project files: pinned requirements, pyproject, package folder', 'Context: categories, fallback and build_context', 'Model: a stand-in model and call_model',
@@ -894,17 +949,18 @@ function row(l, extra = '') {
     if (l.page) chips += `<a class="chip ghost" href="${l.page}">LESSON PAGE</a>`;
   } else chips = l.status === 'next' ? '<span class="chip next">NEXT</span>' : '<span class="chip soon">COMING SOON</span>';
   const box = `<input class="done" type="checkbox" data-id="${l.id}" aria-label="Mark ${esc(l.t)} as done" ${done.has(l.id) ? 'checked' : ''} ${avail ? '' : 'disabled'}>`;
-  return `<div class="lrow ${l.status}${extra}">${box}<span class="ln">${l.id === 'start' ? '00' : l.id}</span><div><div class="lt">${esc(l.t)}</div><div class="ls">${esc(l.s)}</div></div><div class="chips">${chips}</div></div>`;
+  const tag = l.kind === 'yours' ? '<span class="kind yours">MAKE IT YOURS</span>' : l.kind === 'ship' ? '<span class="kind ship">SHIP IT</span>' : '';
+  return `<div class="lrow ${l.status}${extra}">${box}<span class="ln">${l.id === 'start' ? '00' : l.id}</span><div><div class="lt">${esc(l.kind ? l.t.replace(/^(Make It Yours|Ship It): /, '') : l.t)}${tag}</div><div class="ls">${esc(l.s)}</div></div><div class="chips">${chips}</div></div>`;
 }
 
 const START = { id: 'start', t: 'Start Here: The Whole AI Engineering Course Explained', s: 'Watch this first. The whole plan in 5:40', status: 'out', video: LINKS.start };
 $('#units').innerHTML = row(START, ' starthere') + COURSE.map(u => {
   const out = u.lessons.filter(l => l.status === 'out').length;
-  const count = out ? `${out} OUT NOW` : 'COMING SOON';
+  const count = out ? `${out} OF ${u.lessons.length} OUT` : `${u.lessons.length} LESSONS`;
   const body = u.lessons.length ? u.lessons.map(l => row(l)).join('') : '<p class="empty">This unit\'s lessons appear here as they come out.</p>';
   return `<details class="unit" style="--uc:${u.c}" ${u.n === 0 ? 'open' : ''}>
     <summary><span class="num" aria-hidden="true">${u.n}</span>
-      <span><span class="u-kick">Unit ${u.n}. ${u.kick}</span><span class="u-name">${esc(u.name)}</span><span class="u-text">${esc(u.text)}</span></span>
+      <span><span class="u-kick">Unit ${u.n}. ${u.kick}</span><span class="u-name">${esc(u.name)}</span><span class="u-text">${esc(u.text)}</span>${u.live ? `<span class="u-live">${esc(u.live)}</span>` : ''}</span>
       <span class="u-meta"><span class="u-count">${count}</span><span class="chev" aria-hidden="true"></span></span></summary>
     <div class="unit-body">${body}</div></details>`;
 }).join('');

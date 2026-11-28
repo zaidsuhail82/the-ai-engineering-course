@@ -16,9 +16,9 @@
   <b>Made by <a href="https://www.linkedin.com/in/zaidsuhail">Zaid Suhail</a></b>, Applied AI Engineer, London
 </p>
 
-Learn to build AI apps the way engineers do at work. You'll build **five real AI apps**, test them and keep them running. Then you'll build **your own AI product**. Every lesson ends with one line to add to your CV.
+Learn to build AI apps the way engineers do at work. You'll build **five real AI apps**, test them and put each one online. Then you'll build **your own AI product**. Every lesson ends with one line to add to your CV.
 
-33 lessons in 7 units, about 25 minutes each, with a new lesson every week. Free on YouTube, with all the code here.
+33 lessons in 7 units, about 25 minutes each, with a new lesson every week. Every app ends with a live link. Free on YouTube, with all the code here.
 
 ## Start here
 
@@ -36,23 +36,55 @@ pytest                                   # 5 passed
 
 On Windows, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1`. The [lesson README](lesson-0.1) has every step.
 
-## All lessons, unit by unit
+## All 33 lessons, unit by unit
+
+Every app ends with two lessons: **Make It Yours**, where you use your own data and get your own score, and **Ship It**, where your app goes live. In Unit 5 the apps join into one product.
 
 | | Lesson | Video | Code |
 |---|---|---|---|
 | **00** | **Start Here: The Whole AI Engineering Course Explained** | [Watch](https://youtu.be/pILvtIcMGJc) | |
-| ![](https://img.shields.io/badge/UNIT_0-BEFORE_WE_BUILD-42484F?style=flat-square&labelColor=000000) | | | |
+| ![](https://img.shields.io/badge/UNIT_0-BEFORE_WE_BUILD-42484F?style=flat-square&labelColor=000000) |  | | |
 | 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/cFhFnZ9oc0o) (out 6 Dec) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
-| 0.2 | How an AI Model Works, Without the Math | Next | |
-| 0.3 | Your First Call to an AI Model | Coming soon | |
-| ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | An app that reads messy emails and invoices, and pulls out clean data | | |
-| ![](https://img.shields.io/badge/UNIT_2-ASK_THE_DOCUMENTS-2D4876?style=flat-square&labelColor=000000) | A chat app that answers questions from your own PDFs, and shows the page where it found each answer | | |
-| ![](https://img.shields.io/badge/UNIT_3-THE_AGENT-3E6C46?style=flat-square&labelColor=000000) | An assistant that uses tools, like web search and files, to finish a task step by step | | |
-| ![](https://img.shields.io/badge/UNIT_4-SMALL_MODEL%2C_BIG_SAVING-B26238?style=flat-square&labelColor=000000) | Swap a big, expensive model for a small one that does the same job for much less money | | |
-| ![](https://img.shields.io/badge/UNIT_5-READY_FOR_REAL_USERS-923A3E?style=flat-square&labelColor=000000) | Get your app ready for real users: fast, safe, and easy to fix when something breaks | | |
-| ![](https://img.shields.io/badge/UNIT_6-YOUR_OWN_PRODUCT-613E74?style=flat-square&labelColor=000000) | Your own AI product, from the idea to the launch | | |
+| 0.2 | How an AI Model Works, Without the Math | Next |  |
+| 0.3 | Your First Call to an AI Model | Coming soon |  |
+| 0.4 | Git, GitHub and Tests on Every Push | Coming soon |  |
+| ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | _Live on Hugging Face Spaces_ | | |
+| 1.1 | Messy Text to Clean Data | Coming soon |  |
+| 1.2 | Schemas That Catch Bad Answers | Coming soon |  |
+| 1.3 | Reading PDFs and Scans | Coming soon |  |
+| 1.4 | **Make It Yours:** Your Documents, Your Score | Coming soon |  |
+| 1.5 | **Ship It:** A Live Demo Anyone Can Try | Coming soon |  |
+| ![](https://img.shields.io/badge/UNIT_2-ASK_THE_DOCUMENTS-2D4876?style=flat-square&labelColor=000000) | _Live on Google Cloud Run_ | | |
+| 2.1 | Embeddings: Meaning as Numbers | Coming soon |  |
+| 2.2 | Chunks and a Vector Database | Coming soon |  |
+| 2.3 | Finding the Right Page, and Citing It | Coming soon |  |
+| 2.4 | **Make It Yours:** Test It for Truth | Coming soon |  |
+| 2.5 | **Ship It:** Docker and the Cloud | Coming soon |  |
+| ![](https://img.shields.io/badge/UNIT_3-THE_AGENT-3E6C46?style=flat-square&labelColor=000000) | _Live as an API_ | | |
+| 3.1 | Tools: Letting a Model Use Your Code | Coming soon |  |
+| 3.2 | The Agent Loop: Plan, Act, Check | Coming soon |  |
+| 3.3 | Connecting Tools With MCP | Coming soon |  |
+| 3.4 | **Make It Yours:** A Safe Agent for Your Task | Coming soon |  |
+| 3.5 | **Ship It:** An Agent API | Coming soon |  |
+| ![](https://img.shields.io/badge/UNIT_4-SMALL_MODEL%2C_BIG_SAVING-B26238?style=flat-square&labelColor=000000) | _Your own model, online_ | | |
+| 4.1 | What Every Request Costs | Coming soon |  |
+| 4.2 | Running an Open Model Yourself | Coming soon |  |
+| 4.3 | Fine-Tuning a Small Model | Coming soon |  |
+| 4.4 | **Make It Yours:** Same Quality, Less Money | Coming soon |  |
+| 4.5 | **Ship It:** Serving Your Own Model | Coming soon |  |
+| ![](https://img.shields.io/badge/UNIT_5-READY_FOR_REAL_USERS-923A3E?style=flat-square&labelColor=000000) | _One product on Vercel_ | | |
+| 5.1 | **Ship It:** One Product, Your Apps Behind One Website | Coming soon |  |
+| 5.2 | Users, Keys and Limits | Coming soon |  |
+| 5.3 | Logs, Traces and Alerts | Coming soon |  |
+| 5.4 | Attack Your Own App | Coming soon |  |
+| 5.5 | When It Breaks | Coming soon |  |
+| ![](https://img.shields.io/badge/UNIT_6-YOUR_OWN_PRODUCT-613E74?style=flat-square&labelColor=000000) | _Launched, with real users_ | | |
+| 6.1 | From Problem to Plan | Coming soon |  |
+| 6.2 | Build the First Version | Coming soon |  |
+| 6.3 | Test It With Real Users | Coming soon |  |
+| 6.4 | **Ship It:** Launch It and Tell the Story | Coming soon |  |
 
-New lessons are added under their unit as they come out, one a week.
+One new lesson comes out every week.
 
 ## How every lesson works
 
@@ -63,6 +95,8 @@ New lessons are added under their unit as they come out, one a week.
 5. **Homework.** One small change you make on your own. The answer comes at the start of the next lesson.
 
 Every lesson ends with one line for your CV and the name of the next lesson.
+
+Every app ends with **Make It Yours** (your own data, your own score, so your version is different from everyone else's) and **Ship It** (a live link: Hugging Face Spaces, Docker and Google Cloud Run, an API with FastAPI, your own model in the cloud, and one product on Vercel).
 
 ## Follow a lesson step by step
 
