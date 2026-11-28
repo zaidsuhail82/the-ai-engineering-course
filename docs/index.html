@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI Engineering Course</title>
-<meta name="description" content="A free course in 33 lessons. Build five real AI apps the way engineers do at work, then your own AI product. Every lesson adds one line to your CV.">
+<title>The AI Engineering Course by Zaid Suhail</title>
+<meta name="description" content="A free course in 33 lessons by Zaid Suhail, Applied AI Engineer. Build five real AI apps the way engineers do at work, then your own AI product. Every lesson adds one line to your CV.">
+<meta name="author" content="Zaid Suhail">
 <meta name="theme-color" content="#14272C">
-<meta property="og:title" content="The AI Engineering Course">
+<meta property="og:title" content="The AI Engineering Course by Zaid Suhail">
 <meta property="og:description" content="33 free lessons. Build five real AI apps, then your own AI product. Every lesson adds one line to your CV.">
 <meta property="og:image" content="https://zaidsuhail82.github.io/the-ai-engineering-course/assets/og.png">
+<meta property="og:url" content="https://zaidsuhail82.github.io/the-ai-engineering-course/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/logo.png">
@@ -26,11 +28,11 @@
   --display: "League Gothic", "Oswald", "Arial Narrow", sans-serif;
   --body: "Montserrat", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --wrap: 1160px;
+  --wrap: 1160px; --navh: 60px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--navh) + 12px); }
 body {
   margin: 0; color: var(--white); font-family: var(--body); font-size: 17px; line-height: 1.6;
   background-color: var(--wall);
@@ -39,44 +41,72 @@ body {
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
+button { font: inherit; }
 :focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
 .wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
 p { margin: 0 0 1em; max-width: 64ch; }
 code { font-family: var(--mono); font-size: .9em; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--yel); color: var(--ink); padding: 8px 14px; font-weight: 700; z-index: 9; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--yel); color: var(--ink); padding: 8px 14px; font-weight: 700; z-index: 30; }
 .skip:focus { left: 8px; }
+.ico { width: 18px; height: 18px; flex: none; }
 
-/* ---------- his title block: black plate, white box, yellow bar and grey bar cut at 45 degrees ---------- */
-.tb { display: inline-flex; flex-direction: column; align-items: flex-start; padding-left: var(--bar); }
-.tb-plate { display: flex; font-family: var(--display); font-size: clamp(22px, 3vw, 40px); line-height: 1; letter-spacing: .06em; }
+/* ---------- his title block: a 3D box like the intro. Yellow left face and grey bottom face, both 45 degrees, meeting the white front exactly ---------- */
+.tb { display: inline-flex; flex-direction: column; align-items: flex-start; padding-left: var(--bar); max-width: 100%; }
+.tb-plate { display: flex; flex-wrap: wrap; font-family: var(--display); font-size: clamp(22px, 3vw, 40px); line-height: 1; letter-spacing: .06em; }
 .tb-plate span { padding: .28em .55em .22em; background: var(--black); color: var(--white); }
 .tb-plate span.y { background: var(--yel); color: var(--ink); padding-right: 1.3em; clip-path: polygon(0 0, 100% 0, calc(100% - 1.06em) 100%, 0 100%); }
 .tb-box { position: relative; background: var(--white); color: var(--ink); padding: .12em .42em .06em .32em; margin-bottom: var(--bar); }
 .tb-box::before { content: ""; position: absolute; left: calc(-1 * var(--bar)); top: 0; width: var(--bar); height: calc(100% + var(--bar)); background: var(--yel);
   clip-path: polygon(100% 0, 100% calc(100% - var(--bar)), 0 100%, 0 var(--bar)); }
-.tb-box::after { content: ""; position: absolute; left: calc(-1 * var(--bar)); bottom: calc(-1 * var(--bar)); width: calc(100% + 2 * var(--bar)); height: var(--bar); background: var(--grey);
+.tb-box::after { content: ""; position: absolute; left: calc(-1 * var(--bar)); bottom: calc(-1 * var(--bar)); width: calc(100% + var(--bar)); height: var(--bar); background: var(--grey);
   clip-path: polygon(var(--bar) 0, 100% 0, calc(100% - var(--bar)) 100%, 0 100%); }
 .tb-box h1, .tb-box h2 { margin: 0; font-family: var(--display); font-weight: 400; line-height: .98; letter-spacing: .015em; text-transform: uppercase; }
 .tb-box h1 { font-size: clamp(46px, 6.5vw, 92px); }
-.tb-box h2 { font-size: clamp(36px, 5vw, 62px); }
+.tb-box h2 { font-size: clamp(34px, 4.6vw, 58px); }
 .tb-tags { display: flex; flex-wrap: wrap; margin-left: calc(-1 * var(--bar)); font-family: var(--display); font-size: clamp(19px, 2.4vw, 30px); letter-spacing: .07em; line-height: 1; }
 .tb-tags span { padding: .36em .6em .3em; background: var(--black); color: var(--white); }
 .tb-tags span.y { background: var(--yel); color: var(--ink); padding-right: 1.5em; clip-path: polygon(0 0, 100% 0, calc(100% - 1.12em) 100%, 0 100%); }
 
-/* ---------- hero ---------- */
-.hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 7vw, 90px);
-  background: radial-gradient(60% 75% at 78% 30%, rgba(76,128,128,.55), transparent 70%), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.45)); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: 24px; }
-.hero .lead { font-size: clamp(17px, 1.6vw, 20px); color: #E6EEEA; margin-top: 30px; max-width: 46ch; }
-.hero .lead strong { color: var(--white); }
-.facts { margin: 18px 0 0; color: var(--mist); font-size: 15px; max-width: 52ch; }
-.btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 25px; letter-spacing: .06em; line-height: 1; text-decoration: none; padding: 14px 22px 12px; text-transform: uppercase; }
+/* ---------- top bar ---------- */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(10,20,23,.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.07); }
+.nav-in { display: flex; align-items: center; gap: 22px; height: var(--navh); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 22px; letter-spacing: .06em; white-space: nowrap; }
+.brand img { width: 32px; height: 32px; }
+.nav-links { display: flex; gap: 4px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--mist); padding: 8px 10px; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.on { color: var(--white); box-shadow: inset 0 -3px 0 var(--yel); }
+.nav-me { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--display); font-size: 19px; letter-spacing: .06em; background: var(--yel); color: var(--ink); padding: 9px 30px 7px 14px; white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+
+/* ---------- buttons ---------- */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 24px; letter-spacing: .06em; line-height: 1; text-decoration: none; padding: 14px 22px 12px; text-transform: uppercase; border: 0; cursor: pointer; }
 .btn.y { background: var(--yel); color: var(--ink); padding-right: 46px; clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
 .btn.y:hover { background: #FFC12E; }
-.btn.o { color: var(--white); box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.btn.o { color: var(--white); background: transparent; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
 .btn.o:hover { box-shadow: inset 0 0 0 2px var(--white); background: rgba(255,255,255,.06); }
+.btn.k { background: var(--black); color: var(--white); }
+.btn.k:hover { background: #222; }
+.paper .btn.o { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .btn svg { width: 20px; height: 20px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px) 0 clamp(44px, 6vw, 80px);
+  background: radial-gradient(60% 75% at 78% 30%, rgba(76,128,128,.55), transparent 70%), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.45)); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: 24px; }
+.hero .lead { font-size: clamp(17px, 1.6vw, 20px); color: #E6EEEA; margin-top: 28px; max-width: 46ch; }
+.hero .lead strong { color: var(--white); }
+.facts { margin: 14px 0 26px; color: var(--mist); font-size: 15px; max-width: 52ch; }
+.maker { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 30px; padding: 14px 16px; background: rgba(0,0,0,.32); border-left: 5px solid var(--yel); max-width: 560px; }
+.maker .who { display: flex; flex-direction: column; line-height: 1.25; margin-right: auto; }
+.maker .who small { color: var(--mist); font-size: 13px; font-weight: 600; }
+.maker .who b { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .05em; }
+.maker .who span { font-size: 14px; color: #DDE7E3; }
+.social { display: flex; gap: 8px; }
+.social a { display: grid; place-items: center; width: 42px; height: 42px; background: var(--white); color: var(--ink); text-decoration: none; }
+.social a:hover { background: var(--yel); }
+.social svg { width: 20px; height: 20px; }
 .machine { width: 100%; max-width: 560px; justify-self: end; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); }
 
@@ -94,55 +124,83 @@ code { font-family: var(--mono); font-size: .9em; }
 @keyframes led { 0%, 60% { opacity: 1; } 61%, 68% { opacity: .35; } 69%, 100% { opacity: 1; } }
 
 /* ---------- sections ---------- */
-section { padding: clamp(56px, 8vw, 104px) 0; }
+section { padding: clamp(56px, 8vw, 100px) 0; }
 .band { background: var(--night); }
 .paper { background: var(--parch); color: var(--ink); }
-.sec-head { margin-bottom: 44px; }
-.sec-head p { margin-top: 26px; color: var(--mist); font-size: 18px; }
-.paper .sec-head p { color: #3E454D; }
+.sec-head { margin-bottom: 40px; }
+.sec-head > p { margin-top: 22px; color: var(--mist); font-size: 18px; }
+.paper .sec-head > p { color: #3E454D; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 
-/* proof: the job post numbers */
-.chart { background: var(--night); color: var(--white); padding: 26px 26px 18px; border-left: 6px solid var(--yel); }
-.chart h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .03em; }
-.chart .row { display: grid; grid-template-columns: 86px 1fr 52px; align-items: center; gap: 12px; margin: 10px 0; font-size: 14px; color: var(--mist); }
-.chart .bar { height: 22px; background: rgba(255,255,255,.08); }
-.chart .bar i { display: block; height: 100%; background: var(--sage); }
-.chart .row.now .bar i { background: var(--yel); }
-.chart .row b { color: var(--white); font-size: 16px; text-align: right; }
-.chart .grp + .grp { margin-top: 22px; }
-.src { font-size: 13px; color: var(--mist); margin-top: 16px; }
-.src a { color: var(--white); }
+/* start here */
+.start { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.vcard { position: relative; display: block; aspect-ratio: 16 / 9; text-decoration: none; overflow: hidden; color: var(--ink);
+  background: radial-gradient(80% 90% at 50% 45%, #FFFFFF 30%, #CFCFCF 75%, #7A7A7A 100%); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+.vcard .tb { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); --bar: clamp(9px, 1.3vw, 16px); }
+.vcard .tb-plate { font-size: clamp(16px, 2vw, 26px); }
+.vcard .tb-box h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw, 56px); line-height: .98; text-transform: uppercase; }
+.vcard .tb-box { box-shadow: 0 0 0 1px rgba(0,0,0,.04); }
+.vcard .tb-tags { font-size: clamp(13px, 1.5vw, 19px); }
+.play { position: absolute; right: 7%; bottom: 10%; width: 74px; height: 52px; background: #E1251B; border-radius: 14px; display: grid; place-items: center; transition: transform .15s; }
+.play::after { content: ""; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 4px; }
+.vcard:hover .play { transform: scale(1.08); }
+.vlen { position: absolute; right: 8px; top: 8px; font: 700 13px var(--body); color: #fff; background: rgba(0,0,0,.75); padding: 3px 7px; }
+.start-side h3 { font-family: var(--display); font-weight: 400; font-size: 34px; letter-spacing: .03em; margin: 0 0 10px; text-transform: uppercase; }
+.start-side p { color: #DDE7E3; }
+.mini { display: grid; gap: 10px; margin: 22px 0 26px; }
+.mini div { padding: 12px 16px; background: rgba(0,0,0,.25); border-left: 4px solid var(--sage); font-size: 15px; }
+.mini b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .05em; color: var(--white); }
 
-/* the course line: seven stations along one belt */
-.line { position: relative; margin-top: 10px; }
-.station:not(:last-child)::before { content: ""; position: absolute; left: 39px; top: 90px; bottom: -6px; width: 18px; background: #122027;
-  box-shadow: inset 0 0 0 3px #2E4A50; }
-.station { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 26px; padding: 0 0 46px; }
-.station:last-child { padding-bottom: 0; }
-.num { position: relative; z-index: 1; width: 96px; height: 96px; display: grid; place-items: center; font-family: var(--display); font-size: 64px; line-height: 1; color: var(--white);
-  background: var(--uc); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
-.st-body { padding-top: 4px; }
-.st-kicker { font-weight: 700; font-size: 14px; color: var(--mist); }
-.st-name { margin: 2px 0 6px; font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.4vw, 52px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
-.st-name::after { content: ""; display: block; width: 64px; height: 6px; background: var(--uc); margin-top: 10px; filter: brightness(1.35) saturate(1.1); }
-.st-body > p { color: #DDE7E3; }
-.lessons { list-style: none; margin: 18px 0 0; padding: 0; max-width: 760px; }
-.lessons li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 16px; background: rgba(0,0,0,.22); margin-bottom: 8px; }
-.lessons li.out { background: var(--white); color: var(--ink); }
-.lessons .ln { font-family: var(--display); font-size: 30px; line-height: 1; }
-.lessons .lt { font-weight: 700; }
-.lessons .ls { font-size: 13px; color: var(--mist); }
-.lessons li.out .ls { color: #4A5056; }
-.chip { font-family: var(--display); font-size: 19px; letter-spacing: .06em; line-height: 1; padding: 7px 12px 5px; white-space: nowrap; text-decoration: none; }
-.chip.go { background: var(--yel); color: var(--ink); }
+/* the course: units, and lessons under each unit */
+.otools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 26px; }
+.prog { flex: 1 1 320px; }
+.prog-top { display: flex; justify-content: space-between; font-size: 14px; color: var(--mist); margin-bottom: 6px; }
+.prog-top b { color: var(--white); }
+.prog-bar { height: 12px; background: rgba(0,0,0,.35); }
+.prog-bar i { display: block; height: 100%; width: 0; background: var(--yel); transition: width .4s ease; }
+.tbtn { font: 600 14px var(--body); color: var(--white); background: transparent; border: 2px solid rgba(255,255,255,.5); padding: 8px 14px; cursor: pointer; }
+.tbtn:hover { border-color: var(--white); }
+
+.lrow { display: grid; grid-template-columns: 34px 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; background: rgba(0,0,0,.22); margin-bottom: 8px; }
+.lrow.out { background: var(--white); color: var(--ink); }
+.lrow.starthere { background: var(--yel); color: var(--ink); margin-bottom: 20px; }
+.lrow .ln { font-family: var(--display); font-size: 30px; line-height: 1; }
+.lrow .lt { font-weight: 700; }
+.lrow .ls { font-size: 13px; color: var(--mist); }
+.lrow.out .ls, .lrow.starthere .ls { color: #3E454D; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--display); font-size: 19px; letter-spacing: .06em; line-height: 1; padding: 7px 11px 5px; white-space: nowrap; text-decoration: none; }
+.chip svg { width: 16px; height: 16px; margin-top: -2px; }
+.chip.watch { background: #E1251B; color: #fff; }
+.chip.go { background: var(--ink); color: var(--white); }
+.lrow.out .chip.soon { color: #5A6066; opacity: 1; }
+.chip.ghost { box-shadow: inset 0 0 0 2px currentColor; }
 .chip.next { box-shadow: inset 0 0 0 2px var(--sage); color: var(--sage); }
-.chip.soon { color: var(--mist); opacity: .75; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.drop { margin-top: 14px; font-size: 15px; color: var(--mist); }
+.chip.soon { color: var(--mist); opacity: .8; }
+.done { position: relative; width: 26px; height: 26px; margin: 0; appearance: none; -webkit-appearance: none; border: 2px solid currentColor; background: transparent; cursor: pointer; opacity: .75; }
+.done:checked { background: var(--green); border-color: var(--green); opacity: 1; }
+.done:checked::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.done:disabled { opacity: .25; cursor: default; }
+
+.unit { margin-bottom: 12px; background: rgba(0,0,0,.18); }
+.unit > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 16px 20px 16px 16px; }
+.unit > summary::-webkit-details-marker { display: none; }
+.unit > summary:hover { background: rgba(255,255,255,.04); }
+.num { width: 84px; height: 84px; display: grid; place-items: center; font-family: var(--display); font-size: 58px; line-height: 1; color: var(--white);
+  background: var(--uc); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
+.u-kick { font-weight: 700; font-size: 13px; color: var(--mist); }
+.u-name { display: block; margin: 2px 0 4px; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.8vw, 46px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+.u-text { font-size: 15px; color: #DDE7E3; max-width: 70ch; }
+.u-meta { display: flex; align-items: center; gap: 14px; }
+.u-count { font-family: var(--display); font-size: 19px; letter-spacing: .05em; white-space: nowrap; padding: 6px 10px 4px; background: var(--uc); }
+.chev { width: 14px; height: 14px; border-right: 3px solid var(--white); border-bottom: 3px solid var(--white); transform: rotate(45deg); margin-top: -6px; transition: transform .2s; }
+.unit[open] .chev { transform: rotate(-135deg); margin-top: 6px; }
+.unit-body { padding: 4px 20px 20px 122px; }
+.unit-body .empty { font-size: 15px; color: var(--mist); margin: 0; }
+.unit[open] { box-shadow: inset 5px 0 0 var(--uc); }
 
 /* every lesson, in five steps */
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
 .steps li { position: relative; padding: 0 20px 0 0; }
 .steps .tag { display: flex; align-items: stretch; height: 52px; font-family: var(--display); font-size: 23px; letter-spacing: .05em; line-height: 1; margin-bottom: 16px; }
 .steps .tag b { display: grid; place-items: center; width: 46px; background: var(--yel); color: var(--ink); font-weight: 400; }
@@ -151,50 +209,65 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 .after-steps { margin-top: 28px; font-size: 18px; }
 .after-steps strong { color: var(--yel); font-weight: 700; }
 
-/* lesson 0.1 on the bench */
-.l01 .intro { font-size: 19px; }
-.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 34px 0 10px; }
-.ticket { position: relative; background: var(--white); color: var(--ink); padding: 26px 20px 18px; filter: drop-shadow(0 8px 14px rgba(40,30,10,.12)); }
+/* lesson page with tabs */
+.lhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 28px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 3px solid var(--ink); margin-bottom: 30px; }
+.tabs button { font: 700 15px var(--body); color: #3E454D; background: transparent; border: 0; padding: 12px 16px 10px; cursor: pointer; }
+.tabs button:hover { color: var(--ink); background: rgba(0,0,0,.05); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--white); }
+.tabp { animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ov { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 56px); }
+.ov .intro { font-size: 19px; }
+.learn { list-style: none; padding: 0; margin: 0; }
+.learn li { padding: 10px 0 10px 30px; border-bottom: 1px solid #D8CDB4; position: relative; font-size: 15px; }
+.learn li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 10px; height: 10px; background: var(--yel); }
+.facts-card { align-self: start; background: var(--white); padding: 22px 22px 14px; border-top: 6px solid var(--yel); }
+.facts-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px; }
+.facts-card dt { font-weight: 700; }
+.facts-card dd { margin: 0; }
+.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 8px 0 10px; }
+.ticket { position: relative; display: block; width: 100%; text-align: left; background: var(--white); color: var(--ink); padding: 24px 20px 16px; border: 0; cursor: pointer;
+  filter: drop-shadow(0 8px 14px rgba(40,30,10,.12)); transition: transform .15s; }
 .ticket::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 8px;
   background: radial-gradient(circle at 7px 0, transparent 6px, var(--white) 6.5px) 0 0 / 14px 8px repeat-x; }
+.ticket:hover { transform: translateY(-3px); }
+.ticket[aria-pressed="true"] { background: var(--yel); }
+.ticket[aria-pressed="true"]::before { background: radial-gradient(circle at 7px 0, transparent 6px, var(--yel) 6.5px) 0 0 / 14px 8px repeat-x; }
 .ticket .pn { display: inline-block; font-family: var(--display); font-size: 21px; letter-spacing: .06em; line-height: 1; padding: 6px 10px 4px; background: var(--black); color: var(--white); }
-.ticket h3 { margin: 10px 0 6px; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
+.ticket h4 { margin: 10px 0 6px; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
 .ticket p { font-size: 15px; margin: 0 0 8px; }
 .ticket .kit { font-size: 14px; color: #5A5F55; border-top: 1px dashed #CFC5AE; padding-top: 8px; margin: 0; }
-.ticket.model { background: var(--yel); }
-.ticket.model::before { background: radial-gradient(circle at 7px 0, transparent 6px, var(--yel) 6.5px) 0 0 / 14px 8px repeat-x; }
-.ticket.model .kit { color: #3B2E05; border-color: rgba(0,0,0,.25); }
-.punch { margin: 22px 0 0; font-size: 19px; font-weight: 600; }
+.ticket[aria-pressed="true"] .kit { color: #3B2E05; border-color: rgba(0,0,0,.25); }
+.hint { font-size: 14px; color: #4A5056; margin: 0 0 18px; }
+.codebox { margin-top: 22px; background: var(--editor); color: #E4EAE8; box-shadow: 0 18px 40px rgba(0,0,0,.22); }
+.codebox .bar { display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; background: #141B1F; font: 600 13px var(--body); color: var(--mist); }
+.codebox .bar b { color: var(--white); }
+.codebox pre { margin: 0; padding: 18px; overflow-x: auto; font: 14.5px/1.7 var(--mono); }
+.kw { color: #F2AC07; } .st { color: #9FD8A8; } .cm { color: #7F9A93; } .fn { color: #8FC7FF; }
+.punch { margin: 26px 0 0; font-size: 19px; font-weight: 600; }
 
-.bench { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 48px); margin-top: 56px; align-items: start; }
-.bench h3, .cvside h3, .tips h3 { font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: .03em; margin: 0 0 14px; text-transform: uppercase; }
-.term { background: var(--editor); color: #E4EAE8; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.term { background: var(--editor); color: #E4EAE8; box-shadow: 0 18px 40px rgba(0,0,0,.22); }
 .term-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 16px; background: #141B1F; }
 .os { display: flex; gap: 4px; }
 .os button { font: 600 13px var(--body); color: var(--mist); background: transparent; border: 0; padding: 7px 12px; cursor: pointer; }
 .os button[aria-selected="true"] { background: var(--editor); color: var(--white); }
 .copy { font: 600 13px var(--body); color: var(--ink); background: var(--yel); border: 0; padding: 7px 12px; cursor: pointer; }
 .term pre { margin: 0; padding: 18px 18px 20px; overflow-x: auto; font: 14.5px/1.75 var(--mono); }
-.term .c { color: #7F9A93; }
-.term .p { color: var(--sage); user-select: none; }
-.term .ok { color: #7CE39A; }
-.term .out { color: #F2D58A; }
-.branches { list-style: none; padding: 0; margin: 0; counter-reset: b; }
+.term .c { color: #7F9A93; } .term .p { color: var(--sage); user-select: none; } .term .ok { color: #7CE39A; } .term .out { color: #F2D58A; }
+.runcols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.runcols h4, .hw h4 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .04em; line-height: 1; margin: 0 0 12px; text-transform: uppercase; }
+.branches { list-style: none; padding: 0; margin: 0; }
 .branches li { border-bottom: 1px solid #D8CDB4; }
-.branches a { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 2px; text-decoration: none; font-size: 15px; }
+.branches a { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 10px 4px; text-decoration: none; font-size: 15px; }
 .branches a:hover { background: #EADFC7; }
 .branches code { font-weight: 600; color: #6B4A12; }
 .note { font-size: 14px; color: #4A5056; margin-top: 12px; }
-
-.hw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 44px; }
+.hw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
 .hw > div { padding: 24px 24px 10px; }
 .hw .home { background: var(--black); color: var(--white); }
 .hw .cv { background: var(--white); border-left: 8px solid var(--yel); }
-.hw h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
-.watch { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
-.watch .btn.o { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.watch .btn.o:hover { background: rgba(0,0,0,.05); }
-.watch small { color: #4A5056; font-size: 14px; }
+.hw .next { grid-column: 1 / -1; background: transparent; padding: 6px 0 0; font-size: 16px; }
 
 /* the CV that grows */
 .cvgrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -206,13 +279,43 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 .sheet .ln em { font-style: normal; font-family: var(--display); font-size: 17px; letter-spacing: .05em; background: var(--yel); padding: 3px 7px 1px; white-space: nowrap; }
 .sheet .blank { height: 9px; background: repeating-linear-gradient(90deg, #ECE8E0 0 70%, transparent 70% 100%); margin: 12px 0; }
 .cvside p { color: #DDE7E3; }
-.cvside .tb-box h2 { font-size: clamp(34px, 4.2vw, 54px); }
+.cvside .tb-box h2 { font-size: clamp(32px, 3.8vw, 48px); }
 
-/* tips */
-.tips ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.tips li h3 { display: flex; align-items: center; gap: 14px; font-size: 32px; }
-.tips li h3 b { display: grid; place-items: center; width: 44px; height: 44px; background: var(--yel); color: var(--ink); font-weight: 400; flex: none; }
-.tips li p { font-size: 16px; }
+/* get hired */
+.chart { background: var(--night); color: var(--white); padding: 26px 26px 18px; border-left: 6px solid var(--yel); margin: 0; }
+.chart h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .03em; }
+.chart .gl { color: #fff; font-weight: 700; font-size: 15px; }
+.chart .row { display: grid; grid-template-columns: 86px 1fr 52px; align-items: center; gap: 12px; margin: 10px 0; font-size: 14px; color: var(--mist); }
+.chart .bar { height: 22px; background: rgba(255,255,255,.08); }
+.chart .bar i { display: block; height: 100%; background: var(--sage); }
+.chart .row.now .bar i { background: var(--yel); }
+.chart .row b { color: var(--white); font-size: 16px; text-align: right; }
+.chart .grp + .grp { margin-top: 22px; }
+.src { font-size: 13px; color: var(--mist); margin-top: 16px; }
+.src a { color: var(--white); }
+.tips { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.tips h3 { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .03em; margin: 0 0 10px; text-transform: uppercase; }
+.tips h3 b { display: grid; place-items: center; width: 44px; height: 44px; background: var(--yel); color: var(--ink); font-weight: 400; flex: none; }
+.tips p { font-size: 16px; color: #DDE7E3; }
+
+/* about the maker */
+.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.about .bio p { font-size: 17px; }
+.creds { list-style: none; padding: 0; margin: 22px 0 0; }
+.creds li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid #D8CDB4; font-size: 15px; }
+.creds li::before { content: ""; width: 12px; height: 12px; margin-top: 5px; background: var(--ink); }
+.creds li.hi::before { background: var(--yel); box-shadow: 0 0 0 2px var(--ink); }
+.creds b { font-weight: 700; }
+.hire { background: var(--black); color: var(--white); padding: 28px 26px 24px; }
+.hire h3 { font-family: var(--display); font-weight: 400; font-size: 36px; letter-spacing: .04em; margin: 0 0 8px; text-transform: uppercase; }
+.hire p { color: #DDE7E3; font-size: 15px; }
+.skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 22px; padding: 0; list-style: none; }
+.skills li { font: 600 13px var(--body); padding: 6px 10px; background: #1E2A2E; color: var(--white); }
+.hire .btns { gap: 10px; }
+.hire .btn { font-size: 21px; padding: 12px 16px 10px; }
+.hire .btn.y { padding-right: 38px; }
+.hire .btn.o { color: var(--white); box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.hire .btn.o:hover { box-shadow: inset 0 0 0 2px var(--white); background: rgba(255,255,255,.08); }
 
 /* questions */
 .faq { max-width: 820px; }
@@ -226,33 +329,38 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 
 footer { background: var(--black); color: var(--mist); padding: 40px 0; font-size: 14px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-.foot .brand { display: flex; align-items: center; gap: 14px; color: var(--white); font-family: var(--display); font-size: 24px; letter-spacing: .05em; }
-.foot .brand img { width: 44px; height: 44px; }
+.foot .fbrand { display: flex; align-items: center; gap: 14px; color: var(--white); font-family: var(--display); font-size: 24px; letter-spacing: .05em; }
+.foot .fbrand img { width: 44px; height: 44px; }
 .foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .foot a { color: var(--white); }
 
 @media (max-width: 980px) {
-  .hero-grid, .cols, .bench, .cvgrid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .cols, .start, .ov, .runcols, .cvgrid, .about { grid-template-columns: minmax(0, 1fr); }
   .machine { justify-self: center; max-width: 440px; margin-top: 10px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .steps li { padding: 0; }
   .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tips ol { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tips { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .sheet { transform: none; }
+  .nav-links { display: none; }
+  .unit-body { padding-left: 20px; }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
+  .brand span { display: none; }
   .tickets, .hw { grid-template-columns: minmax(0, 1fr); }
-  .station:not(:last-child)::before { left: 25px; top: 62px; }
-  .station { grid-template-columns: 68px minmax(0, 1fr); gap: 16px; }
-  .num { width: 68px; height: 68px; font-size: 46px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
-  .lessons li { grid-template-columns: 44px minmax(0, 1fr); }
-  .lessons .chips { grid-column: 2; justify-content: flex-start; }
+  .unit > summary { grid-template-columns: 60px minmax(0, 1fr); gap: 14px; padding: 14px 12px; }
+  .u-meta { grid-column: 2; }
+  .num { width: 60px; height: 60px; font-size: 42px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+  .unit-body { padding: 4px 12px 16px; }
+  .lrow { grid-template-columns: 30px 44px minmax(0, 1fr); }
+  .lrow .chips { grid-column: 2 / -1; justify-content: flex-start; }
   .btn { font-size: 22px; }
+  .maker .social { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .env, .tick, .core-glow, .belt-run, .led { animation: none; }
+  .env, .tick, .core-glow, .belt-run, .led, .tabp { animation: none; }
   .env { opacity: 0; }
 }
 </style>
@@ -260,7 +368,30 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
 <body>
 <a class="skip" href="#main">Skip to the course</a>
 
-<header class="hero">
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h9l5 5v15H6zM14 3.5V8h4.5M8.5 12h7v1.6h-7zm0 3.4h7V17h-7z"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="32" height="32"><span>THE AI ENGINEERING COURSE</span></a>
+    <div class="nav-links">
+      <a href="#start">Start here</a>
+      <a href="#lessons">All lessons</a>
+      <a href="#lesson-0-1">Lesson 0.1</a>
+      <a href="#how">How it works</a>
+      <a href="#hired">Get hired</a>
+      <a href="#about">About Zaid</a>
+    </div>
+    <a class="nav-me" href="#about">MADE BY ZAID SUHAIL</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
       <div class="tb">
@@ -269,13 +400,19 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
         <div class="tb-tags"><span>BUILD 5 REAL AI APPS</span><span class="y">+ BUILD YOUR CV</span></div>
       </div>
       <p class="lead">Learn to build AI apps the way engineers do at work. You'll build <strong>five real apps</strong>, test them and keep them running. Then you'll build <strong>your own AI product</strong>. Every lesson ends with one line to add to your CV.</p>
-      <p class="facts">7 units and 33 lessons, about 25 minutes each, with a new lesson every week. Free on YouTube, with all the code here on GitHub.</p>
+      <p class="facts">7 units and 33 lessons, about 25 minutes each, with a new lesson every week. Free on YouTube, with all the code on GitHub.</p>
       <div class="btns">
-        <a class="btn y" href="#lesson-0-1">Start Lesson 0.1</a>
-        <a class="btn o" href="https://github.com/zaidsuhail82/the-ai-engineering-course">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Get the code
-        </a>
+        <a class="btn y" data-link="start" href="#start"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>Watch Start Here</a>
+        <a class="btn o" href="#lessons">See all lessons</a>
+        <a class="btn o" data-link="repo" href="#"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
+      </div>
+      <div class="maker">
+        <div class="who"><small>Made by</small><b>ZAID SUHAIL</b><span>Applied AI Engineer, London</span></div>
+        <div class="social">
+          <a data-link="linkedin" href="#" title="Zaid on LinkedIn" aria-label="Zaid on LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+          <a data-link="github" href="#" title="Zaid on GitHub" aria-label="Zaid on GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+          <a data-link="channel" href="#" title="Scientifically Explained on YouTube" aria-label="Scientifically Explained on YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+        </div>
       </div>
     </div>
 
@@ -337,78 +474,104 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
 
 <main id="main">
 
-<section class="paper" id="why">
-  <div class="wrap cols">
-    <div>
-      <div class="sec-head"><div class="tb"><div class="tb-box"><h2>Companies hire proof</h2></div></div></div>
-      <p>To get a job, you need experience. To get experience, you need a job. And it's getting harder for people at the start.</p>
-      <p>This course gives you the proof companies look for. You build real AI apps, you test them, and you measure how well they work, the same way engineers do at work. Every app goes on your GitHub, and every lesson adds one line to your CV.</p>
+<section class="band" id="start">
+  <div class="wrap start">
+    <a class="vcard" data-link="start" href="#" target="_blank" rel="noopener" aria-label="Watch Start Here on YouTube">
+      <span class="vlen">5:40</span>
+      <div class="tb">
+        <div class="tb-plate"><span>START HERE</span></div>
+        <div class="tb-box"><h3>The whole<br>course explained</h3></div>
+        <div class="tb-tags"><span>7 UNITS</span><span class="y">33 FREE LESSONS</span></div>
+      </div>
+      <span class="play" aria-hidden="true"></span>
+    </a>
+    <div class="start-side">
+      <div class="sec-head" style="margin-bottom:22px"><div class="tb"><div class="tb-box"><h2>Start here</h2></div></div></div>
+      <p>Watch this first. In under six minutes you see the whole plan: the five apps you'll build, the seven units, how every lesson works and how to get hired before you finish.</p>
+      <div class="mini">
+        <div><b>HOMEWORK</b>Write down one problem, at work, at school or at home, that you wish software could fix. You'll need it in Unit 6.</div>
+        <div><b>FIRST CV LINE</b>Add a section called Projects to your CV. If you don't have a GitHub account, make one. It's free.</div>
+      </div>
+      <div class="btns">
+        <a class="btn y" data-link="start" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>Watch on YouTube</a>
+        <a class="btn o" href="#lessons">Then go to Lesson 0.1</a>
+      </div>
     </div>
-    <figure class="chart" style="margin:0">
-      <h3>What job posts ask for</h3>
-      <div class="grp">
-        <div style="color:#fff;font-weight:700;font-size:15px">Posts asking for 5 or more years of experience</div>
-        <div class="row"><span>Mid 2022</span><div class="bar"><i style="width:37%"></i></div><b>37%</b></div>
-        <div class="row now"><span>Mid 2025</span><div class="bar"><i style="width:42%"></i></div><b>42%</b></div>
-      </div>
-      <div class="grp">
-        <div style="color:#fff;font-weight:700;font-size:15px">Posts open to 2 to 4 years of experience</div>
-        <div class="row"><span>Mid 2022</span><div class="bar"><i style="width:46%"></i></div><b>46%</b></div>
-        <div class="row now"><span>Mid 2025</span><div class="bar"><i style="width:40%"></i></div><b>40%</b></div>
-      </div>
-      <figcaption class="src">Indeed Hiring Lab data, reported by <a href="https://fortune.com/2026/04/03/experience-creep-jobs-ai-entry-level/">Fortune, 3 April 2026</a>.</figcaption>
-    </figure>
   </div>
 </section>
 
-<section id="outline">
+<section id="lessons">
   <div class="wrap">
     <div class="sec-head">
-      <div class="tb"><div class="tb-box"><h2>The whole course</h2></div></div>
-      <p>Seven units. Unit 0 gets you ready. Units 1 to 5 are five real apps, each the kind of thing companies pay AI engineers to build. In Unit 6 you build your own AI product, from the idea to the launch. Lessons appear here as they come out, one a week.</p>
+      <div class="tb"><div class="tb-box"><h2>All lessons, unit by unit</h2></div></div>
+      <p>Seven units. Unit 0 gets you ready. Units 1 to 5 are five real apps, each the kind of thing companies pay AI engineers to build. In Unit 6 you build your own AI product. Open a unit to see its lessons. New lessons appear here as they come out, one a week.</p>
     </div>
-    <div class="line" id="units"></div>
+    <div class="otools">
+      <div class="prog" aria-live="polite">
+        <div class="prog-top"><span>Your progress (saved in this browser)</span><b id="prog-n">0 of 34 done</b></div>
+        <div class="prog-bar"><i id="prog-bar"></i></div>
+      </div>
+      <button class="tbtn" type="button" id="openall">Open all units</button>
+    </div>
+    <div id="units"></div>
   </div>
 </section>
 
-<section class="band" id="how">
+<section class="paper" id="lesson-0-1">
   <div class="wrap">
-    <div class="sec-head"><div class="tb"><div class="tb-box"><h2>How every lesson works</h2></div></div></div>
-    <ol class="steps">
-      <li><div class="tag"><b>1</b><span>THE PROBLEM</span></div><p>We start with the kind of problem a company actually has.</p></li>
-      <li><div class="tag"><b>2</b><span>THE IDEA</span></div><p>You see how it works in animation before you write any code.</p></li>
-      <li><div class="tag"><b>3</b><span>CODE IT</span></div><p>We code it together, line by line. Type along. You learn more by typing than by watching.</p></li>
-      <li><div class="tag"><b>4</b><span>BREAK AND FIX</span></div><p>We break it on purpose, find the bug and fix it, because fixing things is most of the real job.</p></li>
-      <li><div class="tag"><b>5</b><span>HOMEWORK</span></div><p>One small change you make on your own. The answer comes at the start of the next lesson.</p></li>
-    </ol>
-    <p class="after-steps">Every lesson ends with <strong>one line for your CV</strong> and the name of the next lesson. All the code is in this repo, with a one-page cheat sheet for every lesson.</p>
-  </div>
-</section>
-
-<section class="paper l01" id="lesson-0-1">
-  <div class="wrap">
-    <div class="sec-head">
+    <div class="lhead">
       <div class="tb">
         <div class="tb-plate"><span>UNIT 0</span><span class="y">LESSON 0.1</span></div>
         <div class="tb-box"><h2>What AI engineers actually do</h2></div>
       </div>
+      <div class="btns">
+        <a class="btn y" data-link="v01" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg><span>Watch</span></a>
+        <a class="btn o" data-link="code01" href="#"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
+        <a class="btn o" data-link="cheat01" href="#"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Cheat sheet</a>
+      </div>
     </div>
-    <p class="intro">Most AI engineers don't make the models. They build the software around them. In this lesson you learn the six parts every AI app has. Then you build a small app that sorts customer emails, with tests that prove it works.</p>
-    <p>To see the six parts, think about a restaurant.</p>
 
-    <div class="tickets">
-      <article class="ticket"><span class="pn">PART 1</span><h3>Input</h3><p>A customer gives an order.</p><p class="kit">In our app, the input is the email.</p></article>
-      <article class="ticket"><span class="pn">PART 2</span><h3>Context</h3><p>The waiter writes a ticket for the kitchen. The chef only knows what's on that ticket.</p><p class="kit">Everything you send to the model with the input: your instructions, the allowed answers and the email.</p></article>
-      <article class="ticket model"><span class="pn">PART 3</span><h3>Model</h3><p>That's the chef. The chef is good, but only cooks what the ticket says.</p><p class="kit">In this lesson it's a stand-in model, so you need no API key.</p></article>
-      <article class="ticket"><span class="pn">PART 4</span><h3>Check</h3><p>The head chef looks at every plate before it goes out.</p><p class="kit">Check every answer before you use it. If it fails, the fallback sends the email to a person to read.</p></article>
-      <article class="ticket"><span class="pn">PART 5</span><h3>Action</h3><p>The waiter serves the plate.</p><p class="kit">The email goes to the right team.</p></article>
-      <article class="ticket"><span class="pn">PART 6</span><h3>Measure</h3><p>The manager keeps a notebook of every order and what went wrong.</p><p class="kit">A log: a written record of every request, so you can find and fix problems later.</p></article>
+    <div class="tabs" role="tablist" aria-label="Lesson 0.1">
+      <button role="tab" id="t-ov" aria-controls="p-ov" aria-selected="true">Overview</button>
+      <button role="tab" id="t-six" aria-controls="p-six" aria-selected="false" tabindex="-1">The six parts</button>
+      <button role="tab" id="t-run" aria-controls="p-run" aria-selected="false" tabindex="-1">Run the code</button>
+      <button role="tab" id="t-steps" aria-controls="p-steps" aria-selected="false" tabindex="-1">Step by step</button>
+      <button role="tab" id="t-hw" aria-controls="p-hw" aria-selected="false" tabindex="-1">Homework and CV</button>
     </div>
-    <p class="punch">The model is one of the six parts. The other five are your job.</p>
 
-    <div class="bench">
-      <div>
-        <h3>Run it yourself</h3>
+    <div class="tabp" role="tabpanel" id="p-ov" aria-labelledby="t-ov">
+      <div class="ov">
+        <div>
+          <p class="intro">Most AI engineers don't make the models. They build the software around them. In this lesson you learn the six parts every AI app has. Then you build a small app that sorts customer emails, with tests that prove it works.</p>
+          <ul class="learn">
+            <li>Five jobs side by side: research scientist, machine learning engineer, data scientist, software engineer and AI engineer.</li>
+            <li>The six parts of every AI app: input, context, model, check, action and measure.</li>
+            <li>What companies hire AI engineers for.</li>
+            <li>Build an email sorter in Python, step by step, with a stand-in model.</li>
+            <li>Predict, then find the mistake, then write tests that catch it and fix it.</li>
+          </ul>
+        </div>
+        <div class="facts-card">
+          <dl>
+            <dt>Length</dt><dd>19:33</dd>
+            <dt>You build</dt><dd>An app that sorts a customer email into billing, technical or account</dd>
+            <dt>You need</dt><dd>Python 3.10 or newer. No API key.</dd>
+            <dt>Tested with</dt><dd>pytest 9.2.0: 5 passed</dd>
+            <dt>Next</dt><dd>Lesson 0.2: How an AI Model Works, Without the Math</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabp" role="tabpanel" id="p-six" aria-labelledby="t-six" hidden>
+      <p class="hint">Think about a restaurant. Click a part to see its code.</p>
+      <div class="tickets" id="tickets"></div>
+      <div class="codebox"><div class="bar"><b id="code-title">Part 1: Input</b><span id="code-file"></span></div><pre id="code-pre"></pre></div>
+      <p class="punch">The model is one of the six parts. The other five are your job.</p>
+    </div>
+
+    <div class="tabp" role="tabpanel" id="p-run" aria-labelledby="t-run" hidden>
+      <div class="runcols">
         <div class="term">
           <div class="term-top">
             <div class="os" role="tablist" aria-label="Your computer">
@@ -444,25 +607,40 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
 <span class="p">&gt; </span>pytest
 <span class="ok">5 passed</span></pre>
         </div>
-      </div>
-      <div>
-        <h3>Follow it step by step</h3>
-        <p style="font-size:15px">Every step of the lesson has its own branch. Open one to see the code at that point in the video, or check it out with <code>git checkout 0.1-s04</code>.</p>
-        <ol class="branches" id="branches"></ol>
-        <p class="note"><code>git checkout main</code> takes you back to the finished code.</p>
+        <div>
+          <h4>What you'll see</h4>
+          <p style="font-size:15px">The app reads the email, builds the context, asks the stand-in model, cleans and checks the answer, and prints the team to send it to. Every request is saved in <code>logs/requests.jsonl</code>, one record per line.</p>
+          <p style="font-size:15px">An email the model can't sort goes to <code>human_review</code>, so a person reads it.</p>
+        </div>
       </div>
     </div>
 
-    <div class="hw">
-      <div class="home"><h3>Homework</h3><p>Add a fourth category called cancellation. Make the stand-in model answer "Cancellation!" for cancellation emails. Make your app handle it, write a test that proves it, and run pytest until it passes. The answer is at the start of Lesson 0.2.</p></div>
-      <div class="cv"><h3>Your CV line</h3><p>Put <strong>AI Engineer</strong> as your target job title. Under skills, add <strong>Python testing with pytest</strong>. Only add it if you wrote and ran the tests yourself.</p></div>
+    <div class="tabp" role="tabpanel" id="p-steps" aria-labelledby="t-steps" hidden>
+      <p style="font-size:15px">Every step of the lesson has its own branch. Open one to see the code at that point in the video, or check it out with <code>git checkout 0.1-s04</code>. <code>git checkout main</code> takes you back to the finished code.</p>
+      <ol class="branches" id="branches"></ol>
     </div>
 
-    <div class="watch">
-      <a class="btn y" href="https://github.com/zaidsuhail82/the-ai-engineering-course/tree/main/lesson-0.1">Open the Lesson 0.1 code</a>
-      <a class="btn o" href="https://github.com/zaidsuhail82/the-ai-engineering-course/blob/main/lesson-0.1/CHEATSHEET.md">Cheat sheet</a>
-      <a class="btn o" id="watch01" href="#" hidden>Watch the lesson</a>
+    <div class="tabp" role="tabpanel" id="p-hw" aria-labelledby="t-hw" hidden>
+      <div class="hw">
+        <div class="home"><h4>Homework</h4><p>Add a fourth category called cancellation. Make the stand-in model answer "Cancellation!" for cancellation emails. Make your app handle it, write a test that proves it, and run pytest until it passes. The answer is at the start of Lesson 0.2.</p></div>
+        <div class="cv"><h4>Your CV line</h4><p>Put <strong>AI Engineer</strong> as your target job title. Under skills, add <strong>Python testing with pytest</strong>. Only add it if you wrote and ran the tests yourself.</p></div>
+        <p class="next"><strong>Next lesson:</strong> Unit 0, Lesson 0.2: How an AI Model Works, Without the Math.</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="sec-head"><div class="tb"><div class="tb-box"><h2>How every lesson works</h2></div></div></div>
+    <ol class="steps">
+      <li><div class="tag"><b>1</b><span>THE PROBLEM</span></div><p>We start with the kind of problem a company actually has.</p></li>
+      <li><div class="tag"><b>2</b><span>THE IDEA</span></div><p>You see how it works in animation before you write any code.</p></li>
+      <li><div class="tag"><b>3</b><span>CODE IT</span></div><p>We code it together, line by line. Type along. You learn more by typing than by watching.</p></li>
+      <li><div class="tag"><b>4</b><span>BREAK AND FIX</span></div><p>We break it on purpose, find the bug and fix it, because fixing things is most of the real job.</p></li>
+      <li><div class="tag"><b>5</b><span>HOMEWORK</span></div><p>One small change you make on your own. The answer comes at the start of the next lesson.</p></li>
+    </ol>
+    <p class="after-steps">Every lesson ends with <strong>one line for your CV</strong> and the name of the next lesson. All the code is on GitHub, with a one-page cheat sheet for every lesson.</p>
   </div>
 </section>
 
@@ -482,15 +660,35 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
     <div class="cvside">
       <div class="sec-head"><div class="tb"><div class="tb-box"><h2>Your CV grows with every lesson</h2></div></div></div>
       <p>At the end of every lesson you get one line to add to your CV. Add it only when you've done the work yourself, so you can talk about it in an interview.</p>
-      <p>Start now: open your CV and add a section called Projects. If you don't have a GitHub account yet, make one. It's free. By the end of the course, that section holds six real apps.</p>
+      <p>By the end of the course, your Projects section holds six real apps, each with tests and a number that says how well it works.</p>
     </div>
   </div>
 </section>
 
-<section class="band tips" id="hired">
+<section class="band" id="hired">
   <div class="wrap">
-    <div class="sec-head"><div class="tb"><div class="tb-box"><h2>Get hired before you finish</h2></div></div></div>
-    <ol>
+    <div class="cols">
+      <div>
+        <div class="sec-head"><div class="tb"><div class="tb-box"><h2>Get hired before you finish</h2></div></div></div>
+        <p>To get a job, you need experience. To get experience, you need a job. And it's getting harder for people at the start.</p>
+        <p>Companies hire proof. This course gives you that proof: real AI apps, tested and measured the way engineers do at work, all on your GitHub.</p>
+      </div>
+      <figure class="chart">
+        <h3>What job posts ask for</h3>
+        <div class="grp">
+          <div class="gl">Posts asking for 5 or more years of experience</div>
+          <div class="row"><span>Mid 2022</span><div class="bar"><i style="width:37%"></i></div><b>37%</b></div>
+          <div class="row now"><span>Mid 2025</span><div class="bar"><i style="width:42%"></i></div><b>42%</b></div>
+        </div>
+        <div class="grp">
+          <div class="gl">Posts open to 2 to 4 years of experience</div>
+          <div class="row"><span>Mid 2022</span><div class="bar"><i style="width:46%"></i></div><b>46%</b></div>
+          <div class="row now"><span>Mid 2025</span><div class="bar"><i style="width:40%"></i></div><b>40%</b></div>
+        </div>
+        <figcaption class="src">Indeed Hiring Lab data, reported by <a href="https://fortune.com/2026/04/03/experience-creep-jobs-ai-entry-level/">Fortune, 3 April 2026</a>.</figcaption>
+      </figure>
+    </div>
+    <ol class="tips">
       <li><h3><b>1</b>Show your work</h3><p>Every time you finish an app, post a short video of it working. Thirty seconds of a working demo can say more than a certificate.</p></li>
       <li><h3><b>2</b>Measure everything</h3><p>Say how well your app works, with a number. For example: tested on 50 invoices, and 48 came out right. A line like that gets attention.</p></li>
       <li><h3><b>3</b>Know why</h3><p>A common interview question is: why did you build it that way? Every lesson explains why we make each choice, so you'll have an answer.</p></li>
@@ -498,16 +696,55 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
   </div>
 </section>
 
-<section class="paper" id="questions">
+<section class="paper" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tb">
+        <div class="tb-plate"><span>MADE BY</span></div>
+        <div class="tb-box"><h2>Zaid Suhail</h2></div>
+        <div class="tb-tags"><span>APPLIED AI ENGINEER</span><span class="y">LONDON</span></div>
+      </div>
+    </div>
+    <div class="about">
+      <div class="bio">
+        <p>I'm Zaid, an Applied AI Engineer at Polygon Technology in London, where I build RAG systems. Before that I built and deployed machine learning models for computer vision, forecasting and fault detection, after starting out in embedded systems.</p>
+        <p>I made this course because it's the course I wish I'd had: real apps, built and tested the way they are at work, explained step by step. Every line of code you see in a lesson comes from this repo, and it passes its tests.</p>
+        <p>I've also run the science channel Scientifically Explained on YouTube since 2016.</p>
+        <ul class="creds">
+          <li class="hi"><span><b>Applied AI Engineer</b>, Polygon Technology, London</span></li>
+          <li class="hi"><span><b>MSc Applied AI</b>, Distinction, London South Bank University</span></li>
+          <li><span><b>Google Cloud Certified</b> Professional Machine Learning Engineer</span></li>
+          <li><span><b>MSc Electrical Engineering</b>, NUST</span></li>
+          <li><span><b>BSc (Hons) Electrical Engineering</b>, Lancaster University</span></li>
+          <li><span><b>Scientifically Explained</b>, science on YouTube since 2016</span></li>
+        </ul>
+      </div>
+      <aside class="hire">
+        <h3>Working with AI?</h3>
+        <p>If you're hiring for AI engineering, or want to talk about this course, message me on LinkedIn.</p>
+        <ul class="skills">
+          <li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Hugging Face Transformers</li><li>RAG</li><li>Qdrant</li><li>FAISS</li><li>BM25</li><li>FastAPI</li><li>Docker</li><li>GCP</li><li>AWS</li><li>pytest</li>
+        </ul>
+        <div class="btns">
+          <a class="btn y" data-link="linkedin" href="#"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+          <a class="btn o" data-link="github" href="#"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+          <a class="btn o" data-link="channel" href="#"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
   <div class="wrap">
     <div class="sec-head"><div class="tb"><div class="tb-box"><h2>Questions</h2></div></div></div>
-    <div class="faq">
+    <div class="faq" style="background:var(--parch);color:var(--ink);padding:6px 24px">
       <details><summary>Who is this course for?</summary><p>People who want to build before they graduate, and working engineers who want to move into AI. It's an intense course, but every step is shown.</p></details>
       <details><summary>What do I need to know first?</summary><p>Basic Python: variables, if and lists. Lesson 0.1 still explains every line it uses. You need Python 3.10 or newer on your computer.</p></details>
       <details><summary>Do I need an API key?</summary><p>Not for Lesson 0.1. It uses a stand-in model, so everything runs on your own computer. In Lesson 0.3 we swap it for a real model.</p></details>
-      <details><summary>Is it free?</summary><p>Yes. All 33 lessons are free on YouTube, and all the code is free here on GitHub.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. All 33 lessons are free on YouTube, and all the code is free on GitHub.</p></details>
       <details><summary>How often do new lessons come out?</summary><p>One a week. Each lesson is about 25 minutes long.</p></details>
-      <details><summary>Where is the code for each lesson?</summary><p>Each lesson has its own folder in this repo, like <code>lesson-0.1</code>. Every step of a lesson has its own branch, so you can jump to any point in the video.</p></details>
+      <details><summary>Where is the code for each lesson?</summary><p>Each lesson has its own folder in the GitHub repo, like <code>lesson-0.1</code>. Every step of a lesson has its own branch, so you can jump to any point in the video.</p></details>
       <details><summary>I'm stuck. Where do I ask?</summary><p>Post your error in the comments under the lesson's video, and say which step you're on.</p></details>
     </div>
   </div>
@@ -517,73 +754,230 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
 
 <footer>
   <div class="wrap foot">
-    <div class="brand"><img src="assets/logo.png" alt="" width="44" height="44">THE AI ENGINEERING COURSE</div>
+    <div class="fbrand"><img src="assets/logo.png" alt="" width="44" height="44">THE AI ENGINEERING COURSE</div>
     <nav aria-label="Links">
-      <a href="https://github.com/zaidsuhail82/the-ai-engineering-course">Code on GitHub</a>
-      <a href="#outline">Course outline</a>
-      <a href="#lesson-0-1">Lesson 0.1</a>
+      <a data-link="repo" href="#">Code on GitHub</a>
+      <a data-link="channel" href="#">Scientifically Explained on YouTube</a>
+      <a data-link="linkedin" href="#">Zaid on LinkedIn</a>
     </nav>
-    <div>From Scientifically Explained</div>
+    <div>Made by Zaid Suhail</div>
   </div>
 </footer>
 
+<!-- the code behind each of the six parts, exactly as it is in lesson-0.1 -->
+<script type="text/plain" id="code-1" data-file="src/triage/__main__.py">email = " ".join(sys.argv[1:])
+print("Send to:", run(email, fake_model))</script>
+<script type="text/plain" id="code-2" data-file="src/triage/app.py">CATEGORIES = ["billing", "technical", "account"]
+
+
+def build_context(email):
+    return (
+        "Sort this customer email into one category.\n"
+        f"Reply with one word: {', '.join(CATEGORIES)}.\n\n"
+        f"Email:\n{email}"
+    )</script>
+<script type="text/plain" id="code-3" data-file="src/triage/app.py and src/triage/fake_model.py">def call_model(model, context):
+    return model(context)
+
+
+def fake_model(context):
+    email = context.split("Email:")[-1].lower()
+    if "charged" in email or "refund" in email:
+        return "Billing."
+    if "password" in email or "log in" in email:
+        return " account\n"
+    if "error" in email or "crash" in email:
+        return "Technical"
+    return "I'm not sure."</script>
+<script type="text/plain" id="code-4" data-file="src/triage/app.py">FALLBACK = "human_review"
+
+
+def clean(answer):
+    return answer.strip().strip(".").lower()
+
+
+def passes_checks(answer):
+    return answer in CATEGORIES
+
+# inside run():
+    answer = clean(call_model(model, context))
+    if not passes_checks(answer):
+        answer = FALLBACK</script>
+<script type="text/plain" id="code-5" data-file="src/triage/__main__.py">print("Send to:", run(email, fake_model))</script>
+<script type="text/plain" id="code-6" data-file="src/triage/app.py">LOG_FILE = Path("logs/requests.jsonl")
+
+
+def log(email, answer, seconds, log_file):
+    log_file.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "email": email,
+        "answer": answer,
+        "ms": round(seconds * 1000, 3),
+    }
+    with log_file.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")</script>
+
 <script>
-// The course. Lessons appear here as they come out.
-const REPO = 'https://github.com/zaidsuhail82/the-ai-engineering-course';
+// ---------- every link in one place ----------
+const LINKS = {
+  site: 'https://zaidsuhail82.github.io/the-ai-engineering-course/',
+  repo: 'https://github.com/zaidsuhail82/the-ai-engineering-course',
+  start: 'https://youtu.be/pILvtIcMGJc',
+  channel: 'https://www.youtube.com/@scientificallyexplained',
+  linkedin: 'https://www.linkedin.com/in/zaidsuhail',
+  github: 'https://github.com/zaidsuhail82',
+};
+const REPO = LINKS.repo;
+
+// ---------- the course: units, and the lessons under each ----------
+// To add a lesson: put it under its unit. status: 'out', 'next' or 'soon'. Add its YouTube link to `video` when it's up.
 const COURSE = [
-  { n: 0, name: 'Before We Build', c: 'var(--u0)', kick: 'getting ready',
+  { n: 0, name: 'Before We Build', c: 'var(--u0)', kick: 'Getting ready',
     text: 'What AI engineers actually do, how an AI model works, and your first call to a real model.',
     lessons: [
-      { id: '0.1', t: 'What AI Engineers Actually Do', s: 'The six parts of every AI app, and an email sorter with tests', status: 'out', code: REPO + '/tree/main/lesson-0.1', video: '' },
+      { id: '0.1', t: 'What AI Engineers Actually Do', s: 'The six parts of every AI app, and an email sorter with tests', status: 'out', video: '',
+        code: REPO + '/tree/main/lesson-0.1', cheat: REPO + '/blob/main/lesson-0.1/CHEATSHEET.md', page: '#lesson-0-1' },
       { id: '0.2', t: 'How an AI Model Works, Without the Math', s: 'Tokens, next-word prediction, why models make things up, and why answers vary', status: 'next' },
       { id: '0.3', t: 'Your First Call to an AI Model', s: 'Swap the stand-in model for a real one, and keep every test passing', status: 'soon' },
     ] },
-  { n: 1, name: 'The Extractor', c: 'var(--u1)', kick: 'app 1 of 5', text: 'An app that reads messy emails and invoices, and pulls out clean data.' },
-  { n: 2, name: 'Ask the Documents', c: 'var(--u2)', kick: 'app 2 of 5', text: 'A chat app that answers questions from your own PDFs, and shows you the page where it found each answer.' },
-  { n: 3, name: 'The Agent', c: 'var(--u3)', kick: 'app 3 of 5', text: 'An assistant that uses tools, like web search and files, to finish a task step by step.' },
-  { n: 4, name: 'Small Model, Big Saving', c: 'var(--u4)', kick: 'app 4 of 5', text: 'Swap a big, expensive model for a small one that does the same job for much less money.' },
-  { n: 5, name: 'Ready for Real Users', c: 'var(--u5)', kick: 'app 5 of 5', text: 'Get your app ready for real users: fast, safe, and easy to fix when something breaks.' },
-  { n: 6, name: 'Your Own Product', c: 'var(--u6)', kick: 'your own app', text: 'Build your own AI product, from the idea to the launch. Start now: write down one problem, at work, at school or at home, that you wish software could fix.' },
+  { n: 1, name: 'The Extractor', c: 'var(--u1)', kick: 'App 1 of 5', text: 'An app that reads messy emails and invoices, and pulls out clean data.', lessons: [] },
+  { n: 2, name: 'Ask the Documents', c: 'var(--u2)', kick: 'App 2 of 5', text: 'A chat app that answers questions from your own PDFs, and shows you the page where it found each answer.', lessons: [] },
+  { n: 3, name: 'The Agent', c: 'var(--u3)', kick: 'App 3 of 5', text: 'An assistant that uses tools, like web search and files, to finish a task step by step.', lessons: [] },
+  { n: 4, name: 'Small Model, Big Saving', c: 'var(--u4)', kick: 'App 4 of 5', text: 'Swap a big, expensive model for a small one that does the same job for much less money.', lessons: [] },
+  { n: 5, name: 'Ready for Real Users', c: 'var(--u5)', kick: 'App 5 of 5', text: 'Get your app ready for real users: fast, safe, and easy to fix when something breaks.', lessons: [] },
+  { n: 6, name: 'Your Own Product', c: 'var(--u6)', kick: 'Your own app', text: 'Build your own AI product, from the idea to the launch.', lessons: [] },
 ];
+const TOTAL = 34; // Start Here plus 33 lessons
 const STEPS = ['Project files: pinned requirements, pyproject, package folder', 'Context: categories, fallback and build_context', 'Model: a stand-in model and call_model',
   'Check, action and measure: passes_checks, log and run', 'Run it from the terminal', 'Tests (one fails: the messy answer)', 'Fix: clean the model answer before checking it', 'README'];
+const PARTS = [
+  ['Input', 'A customer gives an order.', 'In our app, the input is the email.'],
+  ['Context', 'The waiter writes a ticket for the kitchen. The chef only knows what is on that ticket.', 'Everything you send to the model with the input: your instructions, the allowed answers and the email.'],
+  ['Model', 'That is the chef. The chef is good, but only cooks what the ticket says.', 'In this lesson it is a stand-in model, so you need no API key.'],
+  ['Check', 'The head chef looks at every plate before it goes out.', 'Check every answer before you use it. If it fails, the fallback sends the email to a person.'],
+  ['Action', 'The waiter serves the plate.', 'The email goes to the right team.'],
+  ['Measure', 'The manager keeps a notebook of every order and what went wrong.', 'A log: a written record of every request, so you can find and fix problems later.'],
+];
 
-const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-document.getElementById('units').innerHTML = COURSE.map(u => {
-  let list = '';
-  if (u.lessons) {
-    list = '<ul class="lessons">' + u.lessons.map(l => {
-      let chips = '';
-      if (l.status === 'out') chips = (l.video ? `<a class="chip go" href="${l.video}">WATCH</a>` : '') + `<a class="chip go" href="${l.code}">CODE</a><a class="chip go" href="#lesson-0-1">OPEN</a>`;
-      else if (l.status === 'next') chips = '<span class="chip next">NEXT</span>';
-      else chips = '<span class="chip soon">COMING SOON</span>';
-      return `<li class="${l.status}"><span class="ln">${l.id}</span><div><div class="lt">${esc(l.t)}</div><div class="ls">${esc(l.s)}</div></div><div class="chips">${chips}</div></li>`;
-    }).join('') + '</ul>';
-  } else {
-    list = '';
-  }
-  return `<div class="station" style="--uc:${u.c}"><div class="num" aria-hidden="true">${u.n}</div><div class="st-body"><div class="st-kicker">Unit ${u.n}, ${u.kick}</div><h3 class="st-name">${esc(u.name)}</h3><p>${esc(u.text)}</p>${list}</div></div>`;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+
+// links: every [data-link] gets its address from LINKS
+const v01 = COURSE[0].lessons[0].video;
+const MORE = { v01: v01, code01: COURSE[0].lessons[0].code, cheat01: COURSE[0].lessons[0].cheat };
+$$('[data-link]').forEach(a => {
+  const k = a.dataset.link, url = LINKS[k] || MORE[k];
+  if (url) { a.href = url; if (/^https?:/.test(url) && !url.startsWith(LINKS.site)) { a.target = '_blank'; a.rel = 'noopener'; } }
+  else if (k === 'v01') { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.style.opacity = .55; a.style.cursor = 'default'; $('span', a).textContent = 'Video coming soon'; }
+});
+
+// progress, saved only in this browser
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem('aiec-done') || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem('aiec-done', JSON.stringify([...done])); } catch (e) {} };
+const showProg = () => { const n = done.size; $('#prog-n').textContent = `${n} of ${TOTAL} done`; $('#prog-bar').style.width = (100 * n / TOTAL) + '%'; };
+
+function row(l, extra = '') {
+  const avail = l.status === 'out';
+  let chips = '';
+  if (avail) {
+    chips += l.video ? `<a class="chip watch" href="${l.video}" target="_blank" rel="noopener">${icon('i-yt')}WATCH</a>` : '<span class="chip soon">VIDEO SOON</span>';
+    if (l.code) chips += `<a class="chip go" href="${l.code}" target="_blank" rel="noopener">${icon('i-gh')}CODE</a>`;
+    if (l.cheat) chips += `<a class="chip go" href="${l.cheat}" target="_blank" rel="noopener">${icon('i-doc')}CHEAT SHEET</a>`;
+    if (l.page) chips += `<a class="chip ghost" href="${l.page}">LESSON PAGE</a>`;
+  } else chips = l.status === 'next' ? '<span class="chip next">NEXT</span>' : '<span class="chip soon">COMING SOON</span>';
+  const box = `<input class="done" type="checkbox" data-id="${l.id}" aria-label="Mark ${esc(l.t)} as done" ${done.has(l.id) ? 'checked' : ''} ${avail ? '' : 'disabled'}>`;
+  return `<div class="lrow ${l.status}${extra}">${box}<span class="ln">${l.id === 'start' ? '00' : l.id}</span><div><div class="lt">${esc(l.t)}</div><div class="ls">${esc(l.s)}</div></div><div class="chips">${chips}</div></div>`;
+}
+
+const START = { id: 'start', t: 'Start Here: The Whole AI Engineering Course Explained', s: 'Watch this first. The whole plan in 5:40', status: 'out', video: LINKS.start };
+$('#units').innerHTML = row(START, ' starthere') + COURSE.map(u => {
+  const out = u.lessons.filter(l => l.status === 'out').length;
+  const count = out ? `${out} OUT NOW` : 'COMING SOON';
+  const body = u.lessons.length ? u.lessons.map(l => row(l)).join('') : '<p class="empty">This unit\'s lessons appear here as they come out.</p>';
+  return `<details class="unit" style="--uc:${u.c}" ${u.n === 0 ? 'open' : ''}>
+    <summary><span class="num" aria-hidden="true">${u.n}</span>
+      <span><span class="u-kick">Unit ${u.n}. ${u.kick}</span><span class="u-name">${esc(u.name)}</span><span class="u-text">${esc(u.text)}</span></span>
+      <span class="u-meta"><span class="u-count">${count}</span><span class="chev" aria-hidden="true"></span></span></summary>
+    <div class="unit-body">${body}</div></details>`;
 }).join('');
+$('#units').addEventListener('change', e => {
+  const b = e.target.closest('.done'); if (!b) return;
+  b.checked ? done.add(b.dataset.id) : done.delete(b.dataset.id); save(); showProg();
+});
+showProg();
+$('#openall').addEventListener('click', e => {
+  const units = $$('.unit'), open = !units.every(u => u.open);
+  units.forEach(u => (u.open = open)); e.target.textContent = open ? 'Close all units' : 'Open all units';
+});
 
-document.getElementById('branches').innerHTML = STEPS.map((s, i) =>
-  `<li><a href="${REPO}/tree/0.1-s0${i + 1}/lesson-0.1"><code>0.1-s0${i + 1}</code><span>${esc(s)}</span></a></li>`).join('');
+// lesson tabs
+const tabs = $$('.tabs [role=tab]');
+function pick(t, focus) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(t));
+  t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+  });
+});
 
-const v = COURSE[0].lessons[0].video, w = document.getElementById('watch01');
-if (v) { w.href = v; w.hidden = false; }
+// the six parts: click a ticket to see its code
+function hl(src) {
+  const re = /(#[^\n]*)|(f?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(def|return|if|not|in|import|from|with|as|for|and|or|True|False|None)\b|\b([a-z_]+)(?=\()/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    if (m[1]) out += `<span class="cm">${esc(m[1])}</span>`;
+    else if (m[2]) out += `<span class="st">${esc(m[2])}</span>`;
+    else if (m[3]) out += `<span class="kw">${m[3]}</span>`;
+    else out += `<span class="fn">${m[4]}</span>`;
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+$('#tickets').innerHTML = PARTS.map(([h, a, b], i) =>
+  `<button class="ticket" type="button" data-i="${i + 1}" aria-pressed="${i === 0}"><span class="pn">PART ${i + 1}</span><h4>${h}</h4><p>${a}</p><p class="kit">${b}</p></button>`).join('');
+function showPart(i) {
+  $$('.ticket').forEach(t => t.setAttribute('aria-pressed', t.dataset.i == i));
+  const s = $('#code-' + i);
+  $('#code-title').textContent = `Part ${i}: ${PARTS[i - 1][0]}`; $('#code-file').textContent = s.dataset.file;
+  $('#code-pre').innerHTML = hl(s.textContent);
+}
+$('#tickets').addEventListener('click', e => { const t = e.target.closest('.ticket'); if (t) showPart(+t.dataset.i); });
+showPart(1);
+
+// step branches
+$('#branches').innerHTML = STEPS.map((s, i) =>
+  `<li><a href="${REPO}/tree/0.1-s0${i + 1}/lesson-0.1" target="_blank" rel="noopener"><code>0.1-s0${i + 1}</code><span>${esc(s)}</span></a></li>`).join('');
 
 // macOS/Linux or Windows commands, and copy
-const tabs = document.querySelectorAll('.os button');
-tabs.forEach(b => b.addEventListener('click', () => {
-  tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-  document.getElementById('cmd-unix').hidden = b.dataset.os !== 'unix';
-  document.getElementById('cmd-win').hidden = b.dataset.os !== 'win';
+const os = $$('.os button');
+os.forEach(b => b.addEventListener('click', () => {
+  os.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  $('#cmd-unix').hidden = b.dataset.os !== 'unix'; $('#cmd-win').hidden = b.dataset.os !== 'win';
 }));
-document.querySelector('.copy').addEventListener('click', async e => {
-  const pre = document.querySelector('.term pre:not([hidden])');
-  const cmds = [...pre.querySelectorAll('.p')].map(p => p.nextSibling ? p.nextSibling.textContent.split('\n')[0] : '').filter(Boolean).join('\n');
-  try { await navigator.clipboard.writeText(cmds); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy'; }
+$('.copy').addEventListener('click', async e => {
+  const pre = $('.term pre:not([hidden])');
+  const cmds = $$('.p', pre).map(p => p.nextSibling ? p.nextSibling.textContent.split('\n')[0] : '').filter(Boolean).join('\n');
+  try { await navigator.clipboard.writeText(cmds); e.target.textContent = 'Copied'; } catch (err) { e.target.textContent = 'Select and copy'; }
   setTimeout(() => (e.target.textContent = 'Copy commands'), 1800);
 });
+
+// jump to a tab from a link like #lesson-0-1
+if (location.hash === '#lesson-0-1-code') pick($('#t-run'));
+
+// highlight where you are in the top bar
+const navA = $$('.nav-links a'), secs = navA.map(a => $(a.getAttribute('href')));
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => s && io.observe(s));
 </script>
 </body>
 </html>
