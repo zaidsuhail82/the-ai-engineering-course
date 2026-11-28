@@ -554,6 +554,7 @@ footer { background: var(--black); color: var(--mist); padding: 40px 0; font-siz
         <div class="facts-card">
           <dl>
             <dt>Length</dt><dd>19:33</dd>
+            <dt>On YouTube</dt><dd>6 December 2026</dd>
             <dt>You build</dt><dd>An app that sorts a customer email into billing, technical or account</dd>
             <dt>You need</dt><dd>Python 3.10 or newer. No API key.</dd>
             <dt>Tested with</dt><dd>pytest 9.2.0: 5 passed</dd>
@@ -836,7 +837,7 @@ const COURSE = [
   { n: 0, name: 'Before We Build', c: 'var(--u0)', kick: 'Getting ready',
     text: 'What AI engineers actually do, how an AI model works, and your first call to a real model.',
     lessons: [
-      { id: '0.1', t: 'What AI Engineers Actually Do', s: 'The six parts of every AI app, and an email sorter with tests', status: 'out', video: '',
+      { id: '0.1', t: 'What AI Engineers Actually Do', s: 'The six parts of every AI app, and an email sorter with tests', status: 'out', video: 'https://youtu.be/cFhFnZ9oc0o', date: '2026-12-06',
         code: REPO + '/tree/main/lesson-0.1', cheat: REPO + '/blob/main/lesson-0.1/CHEATSHEET.md', page: '#lesson-0-1' },
       { id: '0.2', t: 'How an AI Model Works, Without the Math', s: 'Tokens, next-word prediction, why models make things up, and why answers vary', status: 'next' },
       { id: '0.3', t: 'Your First Call to an AI Model', s: 'Swap the stand-in model for a real one, and keep every test passing', status: 'soon' },
@@ -867,9 +868,13 @@ const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 // links: every [data-link] gets its address from LINKS
 const v01 = COURSE[0].lessons[0].video;
 const MORE = { v01: v01, code01: COURSE[0].lessons[0].code, cheat01: COURSE[0].lessons[0].cheat };
+// a lesson with a future date is still linked, and says when it comes out
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const soonLabel = l => { if (!l.date) return ''; const d = new Date(l.date + 'T12:00:00'); return d > new Date() ? `OUT ${d.getDate()} ${MONTHS[d.getMonth()].toUpperCase()}` : ''; };
 $$('[data-link]').forEach(a => {
   const k = a.dataset.link, url = LINKS[k] || MORE[k];
-  if (url) { a.href = url; if (/^https?:/.test(url) && !url.startsWith(LINKS.site)) { a.target = '_blank'; a.rel = 'noopener'; } }
+  if (url) { a.href = url; if (/^https?:/.test(url) && !url.startsWith(LINKS.site)) { a.target = '_blank'; a.rel = 'noopener'; }
+    if (k === 'v01' && soonLabel(COURSE[0].lessons[0])) $('span', a).textContent = 'Watch, ' + soonLabel(COURSE[0].lessons[0]).toLowerCase(); }
   else if (k === 'v01') { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.style.opacity = .55; a.style.cursor = 'default'; $('span', a).textContent = 'Video coming soon'; }
 });
 
@@ -883,7 +888,7 @@ function row(l, extra = '') {
   const avail = l.status === 'out';
   let chips = '';
   if (avail) {
-    chips += l.video ? `<a class="chip watch" href="${l.video}" target="_blank" rel="noopener">${icon('i-yt')}WATCH</a>` : '<span class="chip soon">VIDEO SOON</span>';
+    chips += l.video ? `<a class="chip watch" href="${l.video}" target="_blank" rel="noopener">${icon('i-yt')}${soonLabel(l) || 'WATCH'}</a>` : '<span class="chip soon">VIDEO SOON</span>';
     if (l.code) chips += `<a class="chip go" href="${l.code}" target="_blank" rel="noopener">${icon('i-gh')}CODE</a>`;
     if (l.cheat) chips += `<a class="chip go" href="${l.cheat}" target="_blank" rel="noopener">${icon('i-doc')}CHEAT SHEET</a>`;
     if (l.page) chips += `<a class="chip ghost" href="${l.page}">LESSON PAGE</a>`;

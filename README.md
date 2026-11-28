@@ -23,7 +23,7 @@ Learn to build AI apps the way engineers do at work. You'll build **five real AI
 ## Start here
 
 1. **Watch [Start Here: The Whole AI Engineering Course Explained](https://youtu.be/pILvtIcMGJc)** (5:40). The whole plan in under six minutes.
-2. **Then Lesson 0.1: What AI Engineers Actually Do.** [Code](lesson-0.1) &nbsp;&#124;&nbsp; [Cheat sheet](lesson-0.1/CHEATSHEET.md) &nbsp;&#124;&nbsp; [Lesson page](https://zaidsuhail82.github.io/the-ai-engineering-course/#lesson-0-1)
+2. **Then [Lesson 0.1: What AI Engineers Actually Do](https://youtu.be/cFhFnZ9oc0o)** (out 6 Dec). [Code](lesson-0.1) &nbsp;&#124;&nbsp; [Cheat sheet](lesson-0.1/CHEATSHEET.md) &nbsp;&#124;&nbsp; [Lesson page](https://zaidsuhail82.github.io/the-ai-engineering-course/#lesson-0-1)
 
 ```bash
 git clone https://github.com/zaidsuhail82/the-ai-engineering-course
@@ -42,7 +42,7 @@ On Windows, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1`. The [lesson
 |---|---|---|---|
 | **00** | **Start Here: The Whole AI Engineering Course Explained** | [Watch](https://youtu.be/pILvtIcMGJc) | |
 | ![](https://img.shields.io/badge/UNIT_0-BEFORE_WE_BUILD-42484F?style=flat-square&labelColor=000000) | | | |
-| 0.1 | What AI Engineers Actually Do | Coming soon | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
+| 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/cFhFnZ9oc0o) (out 6 Dec) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
 | 0.2 | How an AI Model Works, Without the Math | Next | |
 | 0.3 | Your First Call to an AI Model | Coming soon | |
 | ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | An app that reads messy emails and invoices, and pulls out clean data | | |
