@@ -1,0 +1,11 @@
+Paris is the capital of France.
+Berlin is the capital of Germany.
+Rome is the capital of Italy.
+The food of France is famous.
+The river in Paris is the Seine.
+The river in Rome is the Tiber.
+The river in Berlin is the Spree.
+Paris is a city of art.
+Rome is a city of history.
+The cat sat on the mat.
+The dog sat on the floor.
