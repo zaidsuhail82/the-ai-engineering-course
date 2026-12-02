@@ -1,4 +1,5 @@
 """A tiny language model: it learns which token tends to come next, then writes one token at a time."""
+import random
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -23,3 +24,31 @@ def chances(model, token):
     counts = model.get(token, {})
     total = sum(counts.values())
     return {word: count / total for word, count in counts.items()}
+
+
+def adjust(options, temperature):
+    weights = {word: chance ** (1 / temperature) for word, chance in options.items()}
+    total = sum(weights.values())
+    return {word: weight / total for word, weight in weights.items()}
+
+
+def pick(options, temperature, rng):
+    adjusted = adjust(options, temperature)
+    return rng.choices(list(adjusted), list(adjusted.values()))[0]
+
+
+def generate(model, prompt, temperature=1.0, seed=0, max_tokens=20):
+    rng = random.Random(seed)
+    tokens = tokenize(prompt)
+    for _ in range(max_tokens):
+        options = chances(model, tokens[-1])
+        if not options:
+            break
+        tokens.append(pick(options, temperature, rng))
+        if tokens[-1] == ".":
+            break
+    return join(tokens)
+
+
+def join(tokens):
+    return " ".join(tokens).replace(" .", ".").replace(" ,", ",")
