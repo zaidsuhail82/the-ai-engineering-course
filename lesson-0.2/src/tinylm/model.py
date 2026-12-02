@@ -27,6 +27,9 @@ def chances(model, token):
 
 
 def adjust(options, temperature):
+    if temperature == 0:
+        top = max(options, key=options.get)
+        return {top: 1.0}
     weights = {word: chance ** (1 / temperature) for word, chance in options.items()}
     total = sum(weights.values())
     return {word: weight / total for word, weight in weights.items()}
