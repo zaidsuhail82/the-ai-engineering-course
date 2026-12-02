@@ -11,8 +11,8 @@ def tokenize(text):
 
 def train(tokens):
     model = defaultdict(Counter)
-    for current, following in zip(tokens, tokens[1:]):
-        model[current][following] += 1
+    for first, second, following in zip(tokens, tokens[1:], tokens[2:]):
+        model[(first, second)][following] += 1
     return model
 
 
@@ -44,7 +44,7 @@ def generate(model, prompt, temperature=1.0, seed=0, max_tokens=20):
     rng = random.Random(seed)
     tokens = tokenize(prompt)
     for _ in range(max_tokens):
-        options = chances(model, tokens[-1])
+        options = chances(model, tuple(tokens[-2:]))
         if not options:
             break
         tokens.append(pick(options, temperature, rng))
