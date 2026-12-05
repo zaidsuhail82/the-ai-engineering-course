@@ -46,8 +46,8 @@ Every app ends with two lessons: **Make It Yours**, where you use your own data 
 | ![](https://img.shields.io/badge/UNIT_0-BEFORE_WE_BUILD-42484F?style=flat-square&labelColor=000000) |  | | |
 | 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/cFhFnZ9oc0o) (out 6 Dec) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
 | 0.2 | How an AI Model Works, Without the Math | Video soon | [lesson-0.2](lesson-0.2), [cheat sheet](lesson-0.2/CHEATSHEET.md) |
-| 0.3 | Your First Call to an AI Model | Next |  |
-| 0.4 | Git, GitHub and Tests on Every Push | Coming soon |  |
+| 0.3 | Your First Call to an AI Model | Video soon | [lesson-0.3](lesson-0.3), [cheat sheet](lesson-0.3/CHEATSHEET.md) |
+| 0.4 | Git, GitHub and Tests on Every Push | Next |  |
 | ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | _Live on Hugging Face Spaces_ | | |
 | 1.1 | Messy Text to Clean Data | Coming soon |  |
 | 1.2 | Schemas That Catch Bad Answers | Coming soon |  |
