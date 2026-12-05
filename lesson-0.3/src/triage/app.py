@@ -29,13 +29,14 @@ def passes_checks(answer):
     return answer in CATEGORIES
 
 
-def log(email, answer, seconds, log_file):
+def log(email, answer, seconds, log_file, error=None):
     log_file.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "email": email,
         "answer": answer,
         "ms": round(seconds * 1000, 3),
+        "error": error,
     }
     with log_file.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record) + "\n")
@@ -44,8 +45,13 @@ def log(email, answer, seconds, log_file):
 def run(email, model, log_file=LOG_FILE):
     start = time.perf_counter()
     context = build_context(email)
-    answer = clean(call_model(model, context))
+    error = None
+    try:
+        answer = clean(call_model(model, context))
+    except Exception as problem:
+        answer = ""
+        error = repr(problem)
     if not passes_checks(answer):
         answer = FALLBACK
-    log(email, answer, time.perf_counter() - start, log_file)
+    log(email, answer, time.perf_counter() - start, log_file, error)
     return answer
