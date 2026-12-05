@@ -40,3 +40,15 @@ def test_cancellation_is_sorted(tmp_path):
     log_file = tmp_path / "log.jsonl"
     answer = run("Please cancel my plan", model_that_says("Cancellation!"), log_file)
     assert answer == "cancellation"
+
+
+def model_that_fails(context):
+    raise ConnectionError("no internet")
+
+
+def test_model_failure_goes_to_a_human(tmp_path):
+    log_file = tmp_path / "log.jsonl"
+    answer = run("I was charged twice", model_that_fails, log_file)
+    assert answer == FALLBACK
+    record = json.loads(log_file.read_text())
+    assert "no internet" in record["error"]
