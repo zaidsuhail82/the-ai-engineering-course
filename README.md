@@ -18,7 +18,7 @@
 
 Learn to build AI apps the way engineers do at work. You'll build **five real AI apps**, test them and put each one online. Then you'll build **your own AI product**. Every lesson ends with one line to add to your CV.
 
-33 lessons in 7 units, about 25 minutes each, with a new lesson every week. Every app ends with a live link. Free on YouTube, with all the code here.
+33 lessons in 7 units, about 25 minutes each, with new lessons out often, usually about two a week. Every app ends with a live link. Free on YouTube, with all the code here.
 
 ## Start here
 
@@ -84,7 +84,7 @@ Every app ends with two lessons: **Make It Yours**, where you use your own data 
 | 6.3 | Test It With Real Users | Coming soon |  |
 | 6.4 | **Ship It:** Launch It and Tell the Story | Coming soon |  |
 
-One new lesson comes out every week.
+New lessons come out often, usually about two a week.
 
 ## How every lesson works
 
