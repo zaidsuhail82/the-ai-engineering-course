@@ -23,7 +23,7 @@ Learn to build AI apps the way engineers do at work. You'll build **five real AI
 ## Start here
 
 1. **Watch [Start Here: The Whole AI Engineering Course Explained](https://youtu.be/pILvtIcMGJc)** (5:40). The whole plan in under six minutes.
-2. **Then [Lesson 0.1: What AI Engineers Actually Do](https://youtu.be/GCpnOMZRUso)** (out 6 Dec). [Code](lesson-0.1) &nbsp;&#124;&nbsp; [Cheat sheet](lesson-0.1/CHEATSHEET.md) &nbsp;&#124;&nbsp; [Lesson page](https://zaidsuhail82.github.io/the-ai-engineering-course/#lesson-0-1)
+2. **Then [Lesson 0.1: What AI Engineers Actually Do](https://youtu.be/GCpnOMZRUso)**. [Code](lesson-0.1) &nbsp;&#124;&nbsp; [Cheat sheet](lesson-0.1/CHEATSHEET.md) &nbsp;&#124;&nbsp; [Lesson page](https://zaidsuhail82.github.io/the-ai-engineering-course/#lesson-0-1)
 
 ```bash
 git clone https://github.com/zaidsuhail82/the-ai-engineering-course
@@ -44,7 +44,7 @@ Every app ends with two lessons: **Make It Yours**, where you use your own data 
 |---|---|---|---|
 | **00** | **Start Here: The Whole AI Engineering Course Explained** | [Watch](https://youtu.be/pILvtIcMGJc) | |
 | ![](https://img.shields.io/badge/UNIT_0-BEFORE_WE_BUILD-42484F?style=flat-square&labelColor=000000) |  | | |
-| 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/GCpnOMZRUso) (out 6 Dec) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
+| 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/GCpnOMZRUso) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
 | 0.2 | How an AI Model Works, Without the Math | [Watch](https://youtu.be/iT9j3pJbERY) (out 8 Dec) | [lesson-0.2](lesson-0.2), [cheat sheet](lesson-0.2/CHEATSHEET.md) |
 | 0.3 | Your First Call to an AI Model | [Watch](https://youtu.be/GST9qvhNojc) (out 13 Dec) | [lesson-0.3](lesson-0.3), [cheat sheet](lesson-0.3/CHEATSHEET.md) |
 | 0.4 | Git, GitHub and Tests on Every Push | Next |  |
