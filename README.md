@@ -45,8 +45,8 @@ Every app ends with two lessons: **Make It Yours**, where you use your own data 
 | **00** | **Start Here: The Whole AI Engineering Course Explained** | [Watch](https://youtu.be/pILvtIcMGJc) | |
 | ![](https://img.shields.io/badge/UNIT_0-BEFORE_WE_BUILD-42484F?style=flat-square&labelColor=000000) |  | | |
 | 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/GCpnOMZRUso) (out 6 Dec) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
-| 0.2 | How an AI Model Works, Without the Math | [Watch](https://youtu.be/iT9j3pJbERY) | [lesson-0.2](lesson-0.2), [cheat sheet](lesson-0.2/CHEATSHEET.md) |
-| 0.3 | Your First Call to an AI Model | [Watch](https://youtu.be/GST9qvhNojc) | [lesson-0.3](lesson-0.3), [cheat sheet](lesson-0.3/CHEATSHEET.md) |
+| 0.2 | How an AI Model Works, Without the Math | [Watch](https://youtu.be/iT9j3pJbERY) (out 8 Dec) | [lesson-0.2](lesson-0.2), [cheat sheet](lesson-0.2/CHEATSHEET.md) |
+| 0.3 | Your First Call to an AI Model | [Watch](https://youtu.be/GST9qvhNojc) (out 13 Dec) | [lesson-0.3](lesson-0.3), [cheat sheet](lesson-0.3/CHEATSHEET.md) |
 | 0.4 | Git, GitHub and Tests on Every Push | Next |  |
 | ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | _Live on Hugging Face Spaces_ | | |
 | 1.1 | Messy Text to Clean Data | Coming soon |  |
