@@ -43,7 +43,7 @@ def log(email, answer, seconds, log_file, error=None, model_name=None):
         f.write(json.dumps(record) + "\n")
 
 
-def run(email, model, model_name, log_file=LOG_FILE):
+def run(email, model, log_file=LOG_FILE, model_name=None):
     start = time.perf_counter()
     context = build_context(email)
     error = None

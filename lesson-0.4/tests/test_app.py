@@ -56,6 +56,6 @@ def test_model_failure_goes_to_a_human(tmp_path):
 
 def test_model_name_is_logged(tmp_path):
     log_file = tmp_path / "log.jsonl"
-    run("My app crashes", model_that_says("technical"), "test-model", log_file)
+    run("My app crashes", model_that_says("technical"), log_file, model_name="test-model")
     record = json.loads(log_file.read_text())
     assert record["model"] == "test-model"
