@@ -52,3 +52,10 @@ def test_model_failure_goes_to_a_human(tmp_path):
     assert answer == FALLBACK
     record = json.loads(log_file.read_text())
     assert "no internet" in record["error"]
+
+
+def test_model_name_is_logged(tmp_path):
+    log_file = tmp_path / "log.jsonl"
+    run("My app crashes", model_that_says("technical"), "test-model", log_file)
+    record = json.loads(log_file.read_text())
+    assert record["model"] == "test-model"
