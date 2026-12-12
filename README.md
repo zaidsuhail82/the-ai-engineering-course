@@ -16,6 +16,8 @@
   <b>Made by <a href="https://www.linkedin.com/in/zaidsuhail">Zaid Suhail</a></b>, Applied AI Engineer, London
 </p>
 
+![tests](https://github.com/zaidsuhail82/the-ai-engineering-course/actions/workflows/tests.yml/badge.svg)
+
 Learn to build AI apps the way engineers do at work. You'll build **five real AI apps**, test them and put each one online. Then you'll build **your own AI product**. Every lesson ends with one line to add to your CV.
 
 33 lessons in 7 units, about 25 minutes each, with new lessons out often, usually about two a week. Every app ends with a live link. Free on YouTube, with all the code here.
