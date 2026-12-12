@@ -49,9 +49,9 @@ Every app ends with two lessons: **Make It Yours**, where you use your own data 
 | 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/GCpnOMZRUso) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
 | 0.2 | How an AI Model Works, Without the Math | [Watch](https://youtu.be/iT9j3pJbERY) (out 8 Dec) | [lesson-0.2](lesson-0.2), [cheat sheet](lesson-0.2/CHEATSHEET.md) |
 | 0.3 | Your First Call to an AI Model | [Watch](https://youtu.be/GST9qvhNojc) (out 13 Dec) | [lesson-0.3](lesson-0.3), [cheat sheet](lesson-0.3/CHEATSHEET.md) |
-| 0.4 | Git, GitHub and Tests on Every Push | Next |  |
+| 0.4 | Git, GitHub and Tests on Every Push | Video soon | [lesson-0.4](lesson-0.4), [cheat sheet](lesson-0.4/CHEATSHEET.md) |
 | ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | _Live on Hugging Face Spaces_ | | |
-| 1.1 | Messy Text to Clean Data | Coming soon |  |
+| 1.1 | Messy Text to Clean Data | Next |  |
 | 1.2 | Schemas That Catch Bad Answers | Coming soon |  |
 | 1.3 | Reading PDFs and Scans | Coming soon |  |
 | 1.4 | **Make It Yours:** Your Documents, Your Score | Coming soon |  |
@@ -119,6 +119,16 @@ git checkout main       # back to the finished code
 | [`0.1-s06`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.1-s06/lesson-0.1) | Tests (one fails: the messy answer) |
 | [`0.1-s07`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.1-s07/lesson-0.1) | Fix: clean the model answer before checking it |
 | [`0.1-s08`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.1-s08/lesson-0.1) | README |
+
+Lessons 0.2, 0.3 and 0.4 have step branches too: `0.2-s01`, `0.3-s01`, `0.4-s01` and so on. For Lesson 0.4:
+
+| Branch | Lesson 0.4 step |
+|---|---|
+| [`0.4-s01`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s01/lesson-0.4) | The lesson 0.3 app, with `.gitignore`, version 0.4.0 |
+| [`0.4-s02`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s02/lesson-0.4) | The workflow: tests on every push and pull request |
+| [`0.4-s03`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s03/lesson-0.4) | The tests badge in the README |
+| [`0.4-s04`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s04/lesson-0.4) | The homework, first try (the check fails: 6 failed, 2 passed) |
+| [`0.4-s05`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s05/lesson-0.4) | The fix: `model_name` last, passed by name (8 passed) |
 
 ## Made by Zaid Suhail
 

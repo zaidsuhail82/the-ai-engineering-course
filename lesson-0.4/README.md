@@ -108,6 +108,18 @@ Never write the key into a file in this folder, and never commit it.
 
     pytest
 
+## Follow the video step by step
+
+Every step is a branch of this course's repo:
+
+| Branch | Step |
+|---|---|
+| [`0.4-s01`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s01/lesson-0.4) | The lesson 0.3 app, with `.gitignore`, version 0.4.0 |
+| [`0.4-s02`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s02/lesson-0.4) | The workflow: tests on every push and pull request |
+| [`0.4-s03`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s03/lesson-0.4) | The tests badge in the README |
+| [`0.4-s04`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s04/lesson-0.4) | The homework, first try (the check fails: 6 failed, 2 passed) |
+| [`0.4-s05`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s05/lesson-0.4) | The fix: `model_name` last, passed by name (8 passed) |
+
 ## Files
 
 - `src/triage/app.py`: the six parts; every log record now has the model's name
@@ -116,3 +128,4 @@ Never write the key into a file in this folder, and never commit it.
 - `src/triage/__main__.py`: run it from the terminal
 - `tests/test_app.py`: the tests (stand-in models only)
 - `.gitignore`: what Git must never save
+- `CHEATSHEET.md`: the whole lesson on one page
