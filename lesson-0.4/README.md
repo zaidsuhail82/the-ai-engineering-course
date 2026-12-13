@@ -84,6 +84,10 @@ Badge for your README:
 
     ![tests](https://github.com/YOUR-NAME/YOUR-REPO/actions/workflows/tests.yml/badge.svg)
 
+Then protect main: **Settings**, **Rules**, **Rulesets**, **New branch ruleset**. Set it to **Active**, target the default branch, and tick **Require a pull request before merging** and **Require status checks to pass** (add the check `test`).
+
+A note on this course's own repo: the video turns the "Protect main" ruleset on and merges the homework through a pull request. After recording, the ruleset here was switched off again, so that new lessons can be added straight to main. In your own repo, keep it on.
+
 ## Run it
 
 macOS or Linux:
@@ -115,8 +119,8 @@ Every step is a branch of this course's repo:
 | Branch | Step |
 |---|---|
 | [`0.4-s01`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s01/lesson-0.4) | The lesson 0.3 app, with `.gitignore`, version 0.4.0 |
-| [`0.4-s02`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s02/lesson-0.4) | The workflow: tests on every push and pull request |
-| [`0.4-s03`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s03/lesson-0.4) | The tests badge in the README |
+| [`0.4-s02`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s02/.github/workflows) | The workflow: tests on every push and pull request |
+| [`0.4-s03`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s03) | The tests badge in the README |
 | [`0.4-s04`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s04/lesson-0.4) | The homework, first try (the check fails: 6 failed, 2 passed) |
 | [`0.4-s05`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s05/lesson-0.4) | The fix: `model_name` last, passed by name (8 passed) |
 

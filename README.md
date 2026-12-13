@@ -125,8 +125,8 @@ Lessons 0.2, 0.3 and 0.4 have step branches too: `0.2-s01`, `0.3-s01`, `0.4-s01`
 | Branch | Lesson 0.4 step |
 |---|---|
 | [`0.4-s01`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s01/lesson-0.4) | The lesson 0.3 app, with `.gitignore`, version 0.4.0 |
-| [`0.4-s02`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s02/lesson-0.4) | The workflow: tests on every push and pull request |
-| [`0.4-s03`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s03/lesson-0.4) | The tests badge in the README |
+| [`0.4-s02`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s02/.github/workflows) | The workflow: tests on every push and pull request |
+| [`0.4-s03`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s03) | The tests badge in the README |
 | [`0.4-s04`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s04/lesson-0.4) | The homework, first try (the check fails: 6 failed, 2 passed) |
 | [`0.4-s05`](https://github.com/zaidsuhail82/the-ai-engineering-course/tree/0.4-s05/lesson-0.4) | The fix: `model_name` last, passed by name (8 passed) |
 
