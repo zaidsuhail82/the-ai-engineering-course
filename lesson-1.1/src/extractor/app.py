@@ -26,14 +26,22 @@ def build_prompt(email):
 
 
 def extract(email, model):
-    answer = model(build_prompt(email), SCHEMA)
-    return json.loads(answer)
+    try:
+        return json.loads(model(build_prompt(email), SCHEMA))
+    except Exception as problem:
+        print("Could not read this one:", repr(problem))
+        return None
 
 
 def extract_folder(folder, model, csv_file):
+    needs_a_person = []
     with csv_file.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["file", *FIELDS])
         writer.writeheader()
         for path in sorted(folder.glob("*.txt")):
             order = extract(path.read_text(encoding="utf-8"), model)
+            if order is None:
+                needs_a_person.append(path.name)
+                continue
             writer.writerow({"file": path.name, **order})
+    return needs_a_person
