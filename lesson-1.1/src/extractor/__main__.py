@@ -7,4 +7,5 @@ from extractor.gemini_model import gemini_model
 email = Path(sys.argv[1]).read_text(encoding="utf-8")
 order = extract(email, gemini_model)
 print(order)
-print("Total:", order["quantity"] * order["unit_price"])
+missing = [name for name, value in order.items() if value is None]
+print("Missing:", missing or "nothing")

@@ -4,11 +4,11 @@ import json
 SCHEMA = {
     "type": "object",
     "properties": {
-        "customer": {"type": "string"},
-        "order_number": {"type": "string"},
-        "item": {"type": "string"},
-        "quantity": {"type": "integer"},
-        "unit_price": {"type": "number"},
+        "customer": {"type": ["string", "null"]},
+        "order_number": {"type": ["string", "null"]},
+        "item": {"type": ["string", "null"]},
+        "quantity": {"type": ["integer", "null"]},
+        "unit_price": {"type": ["number", "null"]},
     },
     "required": ["customer", "order_number", "item", "quantity", "unit_price"],
 }
