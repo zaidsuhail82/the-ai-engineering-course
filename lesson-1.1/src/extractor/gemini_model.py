@@ -4,7 +4,16 @@ from google import genai
 MODEL = "gemini-3.5-flash-lite"
 
 
-def gemini_model(prompt):
+def gemini_model(prompt, schema):
     client = genai.Client()
-    interaction = client.interactions.create(model=MODEL, input=prompt, timeout=30)
+    interaction = client.interactions.create(
+        model=MODEL,
+        input=prompt,
+        response_format={
+            "type": "text",
+            "mime_type": "application/json",
+            "schema": schema,
+        },
+        timeout=30,
+    )
     return interaction.output_text or ""

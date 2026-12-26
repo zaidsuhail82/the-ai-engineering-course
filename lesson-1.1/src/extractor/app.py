@@ -1,7 +1,18 @@
 """The Extractor: messy customer emails in, clean data out."""
 import json
 
-FIELDS = ["customer", "order_number", "item", "quantity", "unit_price"]
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "customer": {"type": "string"},
+        "order_number": {"type": "string"},
+        "item": {"type": "string"},
+        "quantity": {"type": "integer"},
+        "unit_price": {"type": "number"},
+    },
+    "required": ["customer", "order_number", "item", "quantity", "unit_price"],
+}
+FIELDS = list(SCHEMA["properties"])
 
 
 def build_prompt(email):
@@ -13,10 +24,6 @@ def build_prompt(email):
     )
 
 
-def clean(answer):
-    return answer.strip().removeprefix("```json").removesuffix("```")
-
-
 def extract(email, model):
-    answer = model(build_prompt(email))
-    return json.loads(clean(answer))
+    answer = model(build_prompt(email), SCHEMA)
+    return json.loads(answer)
