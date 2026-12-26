@@ -13,6 +13,10 @@ def build_prompt(email):
     )
 
 
+def clean(answer):
+    return answer.strip().removeprefix("```json").removesuffix("```")
+
+
 def extract(email, model):
     answer = model(build_prompt(email))
-    return json.loads(answer)
+    return json.loads(clean(answer))
