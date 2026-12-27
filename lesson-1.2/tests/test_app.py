@@ -1,4 +1,5 @@
-from extractor.app import SCHEMA, extract, extract_folder
+from extractor.app import extract, extract_folder
+from extractor.order import Order
 
 GOOD = """{"customer": "Tom Becker", "order_number": null,
 "item": "green armchair", "quantity": 1, "unit_price": 310.0,
@@ -11,18 +12,18 @@ def model_that_says(text):
 
 def test_good_answer_becomes_data():
     order = extract("Where is my chair?", model_that_says(GOOD))
-    assert order["quantity"] == 1
-    assert order["unit_price"] == 310.0
+    assert order.quantity == 1
+    assert order.unit_price == 310.0
 
 
 def test_missing_order_number_stays_missing():
     order = extract("Where is my chair?", model_that_says(GOOD))
-    assert order["order_number"] is None
+    assert order.order_number is None
 
 
 def test_every_field_can_be_missing():
-    for field in SCHEMA["properties"].values():
-        assert "null" in field["type"]
+    empty = dict.fromkeys(Order.model_fields)
+    assert Order(**empty).unit_price is None
 
 
 def test_cut_off_answer_goes_to_a_person():
