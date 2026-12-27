@@ -13,18 +13,19 @@ def read_text(path):
     return "\n".join(page.extract_text() for page in pages).strip()
 
 
-def build_prompt(wanted, text):
-    return (
+def build_prompt(wanted, text=""):
+    prompt = (
         "Read this invoice and pull out the details:\n"
         f"{', '.join(wanted.model_fields)}.\n"
-        "Reply in JSON.\n\n"
-        f"Invoice:\n{text}"
+        "Reply in JSON."
     )
+    return f"{prompt}\n\nInvoice:\n{text}" if text else prompt
 
 
 def read_invoice(path, model):
     text = read_text(path)
-    answer = model(build_prompt(Invoice, text), Invoice.model_json_schema())
+    pdf = None if text else path.read_bytes()
+    answer = model(build_prompt(Invoice, text), Invoice.model_json_schema(), pdf)
     return Invoice.model_validate_json(answer)
 
 
