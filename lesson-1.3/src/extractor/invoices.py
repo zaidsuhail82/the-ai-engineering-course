@@ -1,11 +1,16 @@
 """Supplier invoices: PDFs and scans in, clean rows out."""
+import csv
 import sys
 from pathlib import Path
 
+from pydantic import ValidationError
 from pypdf import PdfReader
 
+from extractor.app import what_went_wrong
 from extractor.gemini_model import gemini_model
 from extractor.invoice import Invoice
+
+COLUMNS = ["supplier", "invoice_number", "invoice_date", "subtotal", "vat", "total"]
 
 
 def read_text(path):
@@ -29,7 +34,31 @@ def read_invoice(path, model):
     return Invoice.model_validate_json(answer)
 
 
+def reason(error):
+    if isinstance(error, ValidationError):
+        return what_went_wrong(error)
+    return error
+
+
+def read_folder(folder, model, csv_file):
+    needs_a_person = []
+    with csv_file.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["file", *COLUMNS])
+        writer.writeheader()
+        for path in sorted(folder.glob("*.pdf")):
+            print("Reading", path.name)
+            try:
+                invoice = read_invoice(path, model)
+            except Exception as error:
+                print("  A person should look:", reason(error))
+                needs_a_person.append(path.name)
+                continue
+            writer.writerow({"file": path.name, **invoice.model_dump(include=set(COLUMNS))})
+    return needs_a_person
+
+
 if __name__ == "__main__":
-    for path in sorted(Path(sys.argv[1]).glob("*.pdf")):
-        invoice = read_invoice(path, gemini_model)
-        print(path.name, invoice.supplier, invoice.total, sep=" | ")
+    csv_file = Path("invoices.csv")
+    needs_a_person = read_folder(Path(sys.argv[1]), gemini_model, csv_file)
+    print(csv_file.read_text(encoding="utf-8"))
+    print("Needs a person:", needs_a_person or "none")
