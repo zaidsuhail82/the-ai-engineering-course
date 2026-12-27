@@ -41,3 +41,8 @@ def test_one_bad_email_does_not_stop_the_rest(tmp_path):
     csv_file = tmp_path / "orders.csv"
     assert extract_folder(tmp_path, model, csv_file) == ["a.txt"]
     assert "Tom Becker" in csv_file.read_text()
+
+
+def test_a_price_of_zero_is_refused():
+    order = extract("Where is my chair?", model_that_says(GOOD.replace("310.0", "0")))
+    assert order is None

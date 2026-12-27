@@ -1,6 +1,8 @@
 """The Extractor: messy customer emails in, clean data out."""
 import csv
 
+from pydantic import ValidationError
+
 from extractor.order import Order
 
 FIELDS = list(Order.model_fields)
@@ -15,12 +17,23 @@ def build_prompt(email):
     )
 
 
+def what_went_wrong(error):
+    lines = []
+    for e in error.errors():
+        field = e["loc"][0] if e["loc"] else "answer"
+        lines.append(f"{field}: {e['msg'].removeprefix('Value error, ')}")
+    return "\n".join(lines)
+
+
 def extract(email, model):
     try:
         answer = model(build_prompt(email), Order.model_json_schema())
         return Order.model_validate_json(answer, context={"email": email})
+    except ValidationError as error:
+        print("  Problem:", what_went_wrong(error))
+        return None
     except Exception as problem:
-        print("Could not read this one:", repr(problem))
+        print("  Could not read this one:", repr(problem))
         return None
 
 

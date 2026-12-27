@@ -1,7 +1,8 @@
-"""What a good order looks like."""
+"""What a good order looks like, and the rules it has to pass."""
+import re
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 
 class Order(BaseModel):
@@ -11,3 +12,21 @@ class Order(BaseModel):
     quantity: int | None
     unit_price: float | None
     wants: Literal["refund", "replacement", "cancel", "find_order"] | None
+
+    @field_validator("customer")
+    def tidy_name(cls, value):
+        if value and value.islower():
+            return value.title()
+        return value
+
+    @field_validator("quantity", "unit_price")
+    def more_than_zero(cls, value):
+        if value is not None and value <= 0:
+            raise ValueError("must be more than zero, or null")
+        return value
+
+    @field_validator("order_number")
+    def looks_like_ours(cls, value):
+        if value and not re.fullmatch(r"[A-Z]-\d{5}", value):
+            raise ValueError("an order number looks like A-10482")
+        return value
