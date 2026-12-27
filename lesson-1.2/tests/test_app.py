@@ -46,3 +46,23 @@ def test_one_bad_email_does_not_stop_the_rest(tmp_path):
 def test_a_price_of_zero_is_refused():
     order = extract("Where is my chair?", model_that_says(GOOD.replace("310.0", "0")))
     assert order is None
+
+
+def model_that_says_in_turn(*answers):
+    turns = iter(answers)
+    return lambda prompt, schema: next(turns)
+
+
+def test_the_model_gets_a_second_try():
+    email = "My order number is 30061, it starts with a C."
+    first = GOOD.replace("null", '"C30061"')
+    second = GOOD.replace("null", '"C-30061"')
+    order = extract(email, model_that_says_in_turn(first, second))
+    assert order.order_number == "C-30061"
+
+
+def test_a_made_up_order_number_goes_to_a_person():
+    email = "Order A-1048, a ceramic vase."
+    first = GOOD.replace("null", '"A-1048"')
+    second = GOOD.replace("null", '"A-10482"')
+    assert extract(email, model_that_says_in_turn(first, second)) is None
