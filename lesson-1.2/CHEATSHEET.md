@@ -48,10 +48,17 @@
 Take the example out of the error message and describe the pattern in words. Run Zoe's email. What does the
 model do now? The answer is at the start of Lesson 1.3.
 
+## The business side
+
+- A demo is right most of the time. A product knows when it's wrong.
+- A business can already open a chatbot. It pays for an answer it can trust: the rules, the second try, the
+  check against the source, and a person for the rest.
+- To find a first client, pick one business you know and ask which task they're tired of.
+
 ## Your CV
 
 - Skills: "Validating LLM output with Pydantic, with retries and human review".
-- Interview story: a retry made the model copy an order number out of your own error message, and how you
+- Your story, for an interview or a first client: a retry made the model copy an order number out of your own error message, and how you
   caught it.
 
 ## Jobs figures in the video
