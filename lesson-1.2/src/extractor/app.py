@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from extractor.order import Order
 
 FIELDS = list(Order.model_fields)
+MAX_TRIES = 2
 
 
 def build_prompt(email):
@@ -25,16 +26,29 @@ def what_went_wrong(error):
     return "\n".join(lines)
 
 
+def fix_prompt(email, answer, problem):
+    return (
+        f"{build_prompt(email)}\n"
+        f"Your last answer was:\n{answer}\n\n"
+        f"It has a problem:\n{problem}\n"
+        "Fix it and reply in JSON."
+    )
+
+
 def extract(email, model):
-    try:
-        answer = model(build_prompt(email), Order.model_json_schema())
-        return Order.model_validate_json(answer, context={"email": email})
-    except ValidationError as error:
-        print("  Problem:", what_went_wrong(error))
-        return None
-    except Exception as problem:
-        print("  Could not read this one:", repr(problem))
-        return None
+    prompt = build_prompt(email)
+    for _ in range(MAX_TRIES):
+        try:
+            answer = model(prompt, Order.model_json_schema())
+            return Order.model_validate_json(answer, context={"email": email})
+        except ValidationError as error:
+            problem = what_went_wrong(error)
+            print("  Problem:", problem)
+            prompt = fix_prompt(email, answer, problem)
+        except Exception as problem:
+            print("  Could not read this one:", repr(problem))
+            return None
+    return None
 
 
 def extract_folder(folder, model, csv_file):
