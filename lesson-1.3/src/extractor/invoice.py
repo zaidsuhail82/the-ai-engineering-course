@@ -34,3 +34,7 @@ class Invoice(BaseModel):
         if not same(self.subtotal + self.vat, self.total):
             raise ValueError("subtotal plus VAT is not the total")
         return self
+
+
+class Total(BaseModel):
+    total: float | None

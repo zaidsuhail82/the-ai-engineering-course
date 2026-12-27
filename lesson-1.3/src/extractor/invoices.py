@@ -8,7 +8,7 @@ from pypdf import PdfReader
 
 from extractor.app import what_went_wrong
 from extractor.gemini_model import gemini_model
-from extractor.invoice import Invoice
+from extractor.invoice import Invoice, Total
 
 COLUMNS = ["supplier", "invoice_number", "invoice_date", "subtotal", "vat", "total"]
 
@@ -27,11 +27,22 @@ def build_prompt(wanted, text=""):
     return f"{prompt}\n\nInvoice:\n{text}" if text else prompt
 
 
+def ask(wanted, model, text="", pdf=None):
+    answer = model(build_prompt(wanted, text), wanted.model_json_schema(), pdf)
+    return wanted.model_validate_json(answer)
+
+
 def read_invoice(path, model):
     text = read_text(path)
-    pdf = None if text else path.read_bytes()
-    answer = model(build_prompt(Invoice, text), Invoice.model_json_schema(), pdf)
-    return Invoice.model_validate_json(answer)
+    if text:
+        return ask(Invoice, model, text=text)
+
+    pdf = path.read_bytes()
+    invoice = ask(Invoice, model, pdf=pdf)
+    second = ask(Total, model, pdf=pdf)
+    if second.total != invoice.total:
+        raise ValueError(f"total: read {invoice.total}, then {second.total}")
+    return invoice
 
 
 def reason(error):
