@@ -49,9 +49,9 @@ Every app ends with two lessons: **Make It Yours**, where you use your own data 
 | 0.1 | What AI Engineers Actually Do | [Watch](https://youtu.be/GCpnOMZRUso) | [lesson-0.1](lesson-0.1), [cheat sheet](lesson-0.1/CHEATSHEET.md) |
 | 0.2 | How an AI Model Works, Without the Math | [Watch](https://youtu.be/iT9j3pJbERY) | [lesson-0.2](lesson-0.2), [cheat sheet](lesson-0.2/CHEATSHEET.md) |
 | 0.3 | Your First Call to an AI Model | [Watch](https://youtu.be/GST9qvhNojc) | [lesson-0.3](lesson-0.3), [cheat sheet](lesson-0.3/CHEATSHEET.md) |
-| 0.4 | Git, GitHub and Tests on Every Push | Video soon | [lesson-0.4](lesson-0.4), [cheat sheet](lesson-0.4/CHEATSHEET.md) |
+| 0.4 | Git, GitHub and Tests on Every Push | [Watch](https://youtu.be/JmwCpEd04-w) | [lesson-0.4](lesson-0.4), [cheat sheet](lesson-0.4/CHEATSHEET.md) |
 | ![](https://img.shields.io/badge/UNIT_1-THE_EXTRACTOR-1F6D6D?style=flat-square&labelColor=000000) | _Live on Hugging Face Spaces_ | | |
-| 1.1 | Messy Text to Clean Data | Video soon | [lesson-1.1](lesson-1.1), [cheat sheet](lesson-1.1/CHEATSHEET.md) |
+| 1.1 | Messy Text to Clean Data | [Watch](https://youtu.be/AaDpHjn_aZE) | [lesson-1.1](lesson-1.1), [cheat sheet](lesson-1.1/CHEATSHEET.md) |
 | 1.2 | Schemas That Catch Bad Answers | Next |  |
 | 1.3 | Reading PDFs and Scans | Coming soon |  |
 | 1.4 | **Make It Yours:** Your Documents, Your Score | Coming soon |  |
