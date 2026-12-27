@@ -33,6 +33,6 @@ class Order(BaseModel):
 
     @field_validator("order_number")
     def is_in_the_email(cls, value, info):
-        if value and value not in info.context["email"]:
+        if value and value[2:] not in info.context["email"]:
             raise ValueError("this order number is not in the email")
         return value
