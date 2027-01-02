@@ -37,3 +37,7 @@ def test_you_get_the_original_back(app):
 def test_other_files_are_refused(app):
     assert upload(app, name="holiday.exe").status_code == 415
     assert app.get("/documents").json() == []
+
+
+def test_the_page_opens(app):
+    assert "<title>Extractor</title>" in app.get("/").text

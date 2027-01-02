@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extractor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>Extractor</strong>
+    <nav>
+      <button id="show-documents" class="on">Documents</button>
+      <button id="show-score">Score</button>
+    </nav>
+    <label class="add">Add documents<input id="files" type="file" accept=".txt,.pdf" multiple hidden></label>
+  </header>
+
+  <main id="documents">
+    <section id="list">
+      <div id="filters"></div>
+      <p id="message"></p>
+      <div id="rows"></div>
+    </section>
+    <section id="original"><p class="empty">Add documents, or pick one from the list.</p></section>
+    <section id="fields"></section>
+  </main>
+
+  <main id="score" hidden></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

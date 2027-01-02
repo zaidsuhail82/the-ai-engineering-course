@@ -3,10 +3,13 @@ from pathlib import Path
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from extractor.database import Database
 from extractor.gemini_model import gemini_model
 from extractor.reader import read_document
+
+WEB = Path(__file__).parent / "web"
 
 
 def create_app(model=gemini_model, data=Path("data")):
@@ -46,4 +49,5 @@ def create_app(model=gemini_model, data=Path("data")):
         database.save_answer(doc_id, answer)
         return {"saved": doc_id}
 
+    app.mount("/", StaticFiles(directory=WEB, html=True))
     return app
