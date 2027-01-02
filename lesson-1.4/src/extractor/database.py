@@ -16,7 +16,9 @@ CREATE TABLE IF NOT EXISTS documents (
 
 class Database:
     def __init__(self, path):
-        self.connection = sqlite3.connect(path, autocommit=True)
+        self.connection = sqlite3.connect(
+            path, autocommit=True, check_same_thread=False
+        )
         self.connection.row_factory = sqlite3.Row
         self.run(TABLE)
 
