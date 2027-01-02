@@ -1,6 +1,7 @@
 """The database: every document, what the AI read, and what a person says is right."""
 import json
 import sqlite3
+from contextlib import closing
 
 TABLE = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -16,21 +17,21 @@ CREATE TABLE IF NOT EXISTS documents (
 
 class Database:
     def __init__(self, path):
-        self.connection = sqlite3.connect(
-            path, autocommit=True, check_same_thread=False
-        )
-        self.connection.row_factory = sqlite3.Row
+        self.path = path
         self.run(TABLE)
 
     def run(self, command, values=()):
-        return self.connection.execute(command, values)
+        """Every call opens its own connection, so two uploads can't mix."""
+        with closing(sqlite3.connect(self.path, autocommit=True)) as connection:
+            connection.row_factory = sqlite3.Row
+            return connection.execute(command, values).fetchall()
 
     def add(self, name):
-        row = self.run(
-            "INSERT INTO documents (name, status) VALUES (?, 'reading')",
+        [row] = self.run(
+            "INSERT INTO documents (name, status) VALUES (?, 'reading') RETURNING id",
             [name],
         )
-        return row.lastrowid
+        return row["id"]
 
     def save_result(self, doc_id, result):
         self.run(
