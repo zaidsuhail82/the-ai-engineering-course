@@ -45,6 +45,9 @@ class Database:
             [json.dumps(answer), doc_id],
         )
 
+    def read_again(self, doc_id):
+        self.run("UPDATE documents SET status = 'reading' WHERE id = ?", [doc_id])
+
     def all(self):
         documents = []
         for row in self.run("SELECT * FROM documents ORDER BY id"):

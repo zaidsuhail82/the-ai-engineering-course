@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from extractor.database import Database
 from extractor.gemini_model import gemini_model
 from extractor.reader import read_document
+from extractor.score import score
 
 WEB = Path(__file__).parent / "web"
 
@@ -48,6 +49,17 @@ def create_app(model=gemini_model, data=Path("data")):
     def save_answer(doc_id: int, answer: dict):
         database.save_answer(doc_id, answer)
         return {"saved": doc_id}
+
+    @app.get("/score")
+    def get_score():
+        return score(database.all())
+
+    @app.post("/read-again", status_code=202)
+    def read_again(background: BackgroundTasks):
+        for document in database.all():
+            database.read_again(document["id"])
+            background.add_task(read, document["id"])
+        return {"status": "reading"}
 
     app.mount("/", StaticFiles(directory=WEB, html=True))
     return app

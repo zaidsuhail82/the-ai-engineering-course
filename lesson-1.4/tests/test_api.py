@@ -39,5 +39,20 @@ def test_other_files_are_refused(app):
     assert app.get("/documents").json() == []
 
 
+def test_a_persons_answer_becomes_the_score(app):
+    upload(app)
+    app.put("/documents/1/answer", json={"quantity": "3"})
+    score = app.get("/score").json()
+    assert score["wrong"] == 1
+    assert score["mistakes"][0]["field"] == "quantity"
+
+
+def test_reading_again_keeps_the_answers(app):
+    upload(app)
+    app.put("/documents/1/answer", json={"quantity": "1"})
+    app.post("/read-again")
+    assert app.get("/score").json()["right"] == 1
+
+
 def test_the_page_opens(app):
     assert "<title>Extractor</title>" in app.get("/").text
