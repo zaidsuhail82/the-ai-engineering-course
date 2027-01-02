@@ -6,3 +6,17 @@ build-backend = "setuptools.build_meta"
 name = "extractor"
 version = "1.4.0"
 requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "google-genai",
+    "pydantic",
+    "pypdf",
+    "python-multipart",
+    "uvicorn",
+]
+
+[project.scripts]
+extractor = "extractor.__main__:main"
+
+[tool.setuptools.package-data]
+extractor = ["web/*"]
